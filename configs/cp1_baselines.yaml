@@ -1,0 +1,55 @@
+experiment: cp1_baseline_reproduction
+date: "2026-11-19"
+seeds: [42, 43, 44]
+datasets:
+  - name: cicids2017_0.01km
+    path: reference_repo/Data/cicids2017_0.01km.csv
+    label_col: Labelb
+    train_ratio: 0.10
+    shuffle: false
+    rolling_window: 500
+  - name: oracle_rf_100_0.01
+    path: reference_repo/Data/oracle_rf_100_0.01.csv
+    label_col: Label
+    train_ratio: 0.10
+    shuffle: false
+    rolling_window: 200
+  - name: hf_cicids2017_temporal
+    source: huggingface://lacg030175/CICIDS2017 (temporal)
+    path: data/hf_cicids2017_temporal/
+    label_col: label
+    multiclass_col: Label
+    split_protocol: mon_plus_half_tuesday_to_tue_pm_fri
+    cut_row_raw: 750000
+    chronological_stride: 100
+    shuffle: false
+    rolling_window: 500
+models:
+  trivial:
+    - Majority-Class
+    - No-Change (Lag-1)
+  static:
+    - Static LightGBM
+    - Static MLP (PyTorch)
+  river_online:
+    - HT
+    - HAT
+    - EFDT
+    - AMF (n_estimators=3)
+    - LB (n_models=3)
+    - ARF-3
+    - ARF-3 + CausalAutoFE (SelectKBest k=15, ADWIN+EDDM, causal window=500)
+    - SRP-3
+    - SH-CASH (Clean, budget=20000, eta=2, metric=MacroF1)
+  neural_online:
+    - Online MLP (PyTorch, hidden=64, bs=1, lr=1e-3)
+    - Online MLP (PyTorch, hidden=64, bs=16, lr=1e-3)
+protocol:
+  evaluation: prequential_test_then_train
+  label_availability: immediate_per_sample
+  preprocessing: causal_online_welford_standardizer
+  leakage_controls:
+    - chronological_split_no_shuffle
+    - scaler_fit_strictly_on_past_data
+    - no_test_stream_hyperopt
+    - fresh_uncontaminated_models_in_sh_cash

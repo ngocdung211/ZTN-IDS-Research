@@ -1,0 +1,45 @@
+experiment: cp3_drift_aware_adaptive_fractional_nn
+date: "2026-11-19"
+seeds_matrix: [42, 43, 44]
+seeds_ablation: [42, 43, 44, 45, 46]
+architecture:
+  hidden_dim: 64
+  fusion: "LayerNorm(e_t + sigmoid(W_g [e_t, LayerNorm(h_t)]) * LayerNorm(h_t))"
+  horizon_L: 32
+  dt: 0.5
+  alpha_min: 0.25
+  alpha_max: 0.995
+  controller_mode: hybrid
+  adwin_delta: 0.002
+training:
+  init_epochs: 12
+  init_seq_len: 32
+  init_lr: 0.001
+  online_lr: 0.001
+  grad_clip_norm: 1.0
+  update_batch_size_default: 16
+  update_batch_size_oracle: 4
+scenarios:
+  scenario_1_stable: synth_stable [SYNTHETIC]
+  scenario_2_abrupt: synth_abrupt [SYNTHETIC]
+  scenario_3_gradual: synth_gradual [SYNTHETIC]
+  scenario_4_recurring: synth_recurring [SYNTHETIC]
+  scenario_5_real_network:
+    - cicids2017_0.01km (19f, bs=16)
+    - hf_cicids2017_temporal (78f, Mon+Tue-AM -> Tue-PM..Fri, stride=100, bs=16)
+    - oracle_rf_100_0.01 (200f, bs=4)
+models:
+  - Static MLP
+  - Online MLP
+  - Online GRU
+  - Online LSTM
+  - ARF-3 (bs=1 and delayed-batch=16 for cadence fairness)
+  - SRP-3 (bs=1)
+  - Fixed-FNN (Gated, a=0.5)
+  - Fixed-FNN (Gated, a=0.7)
+  - Adaptive-ExpNet (Exact Non-Fractional Twin)
+  - Adaptive-FNN (Proposed Type-I VO Caputo)
+ablations:
+  core_4way: [Online MLP, Fixed-FNN (Gated), Adaptive-FNN (Proposed), Adaptive-ExpNet (Twin)]
+  controller_modes: [hybrid, heuristic, learned, fixed]
+  horizons_L: [8, 16, 32, 64]

@@ -1,0 +1,23 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Large external datasets (exceed GitHub 100 MB limit; recreate via `python scripts/setup_data.py`)
+data/hf_cicids2017_temporal/*.parquet
+
+# External reference repository clone (nested git repo; recreate via `python scripts/setup_data.py`)
+reference_repo/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

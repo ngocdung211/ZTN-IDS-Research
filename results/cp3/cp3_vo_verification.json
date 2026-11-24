@@ -1,0 +1,45 @@
+{
+  "type1_vo_convergence": {
+    "table": [
+      {
+        "N": 20,
+        "h": 0.05,
+        "max_err": 0.017271098742970392
+      },
+      {
+        "N": 40,
+        "h": 0.025,
+        "max_err": 0.007556003320580595
+      },
+      {
+        "N": 80,
+        "h": 0.0125,
+        "max_err": 0.0032872055150718893
+      },
+      {
+        "N": 160,
+        "h": 0.00625,
+        "max_err": 0.0014280528080998778
+      },
+      {
+        "N": 320,
+        "h": 0.003125,
+        "max_err": 0.0006206122022711646
+      }
+    ],
+    "empirical_order_160_to_320": 1.202,
+    "theoretical_min_order_2_minus_alpha_max": 1.15
+  },
+  "twin_and_grad_checks": {
+    "params_adaptive_fnn": 18291,
+    "params_adaptive_exp_twin": 18291,
+    "exact_param_parity": true,
+    "caputo_weights_min": 0.0,
+    "caputo_weights_max_sum_err": 0.0,
+    "exp_weights_min": 0.0,
+    "exp_weights_max_sum_err": 4.440892098500626e-16,
+    "controller_grad_autograd": -3.512328323216209e-05,
+    "controller_grad_fd": -3.512323765164638e-05,
+    "controller_grad_rel_err": 1.29773103966472e-06
+  }
+}

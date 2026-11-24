@@ -1,0 +1,36 @@
+experiment: cp2_fixed_order_fractional_nn
+date: "2026-11-19"
+seeds: [42, 43, 44]
+architecture:
+  hidden_dim: 64
+  encoder: "Linear(in_dim->64) + LayerNorm(64) + GELU"
+  fusion: "LayerNorm(e_t + h_t)"
+  head: "Linear(64->2)"
+  backbones:
+    - mlp
+    - gru
+    - lstm
+    - fractional (Caputo L1 Short-Memory)
+fractional_config:
+  alphas: [0.3, 0.5, 0.7, 0.9, 1.0]
+  default_horizon_L: 32
+  horizon_ablation_L: [8, 32, 64, 128]
+  dt: 0.2
+  use_damping: true
+  init_damping: 0.5
+training:
+  init_epochs: 12
+  init_seq_len: 32
+  init_lr: 0.001
+  online_lr: 0.001
+  update_batch_size: 16
+  grad_clip_norm: 1.0
+datasets:
+  synthetic_controlled:
+    - synth_gradual
+    - synth_recurring
+    - synth_abrupt
+  real_chronological:
+    - cicids2017_0.01km
+    - hf_cicids2017_temporal (Mon+Tue-AM -> Tue-PM..Fri, stride=100)
+    - oracle_rf_100_0.01
