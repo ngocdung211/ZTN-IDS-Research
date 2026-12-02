@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Controlled Kernel Isolation Under Delayed Mini-Batch Updates ($B=16$, $B=4$ on ORACLE RF): Exact Parameter Parity Between \texttt{Adaptive-FNN} and Non-Fractional \texttt{Adaptive-ExpNet} Twin (Macro-F1 \%, Mean $\pm$ SD)}
+\label{tab:twin}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Params (FNN / Twin)} & \textbf{Online MLP} & \textbf{Online GRU} & \textbf{Fixed-FNN ($\alpha=0.5$)} & \textbf{Adaptive-ExpNet (Twin)} & \textbf{Adaptive-FNN (Ours)} & \textbf{$\Delta$ vs.\ Twin ($p$-val)} \\
+\midrule
+\texttt{s1\_stable} [SYNTH] (16f) & $18{,}291 = 18{,}291$ & \textbf{87.83 $\pm$ 0.13} & 87.20 $\pm$ 0.24 & 86.27 $\pm$ 0.47 & 85.69 $\pm$ 0.23 & 86.13 $\pm$ 0.28 & $+0.44$ ($0.063$) \\
+\texttt{s2\_abrupt} [SYNTH] (16f) & $18{,}291 = 18{,}291$ & \textbf{78.00 $\pm$ 0.53} & 77.66 $\pm$ 0.43 & 76.36 $\pm$ 0.44 & 75.35 $\pm$ 0.51 & 76.46 $\pm$ 0.60 & $\mathbf{+1.12}$ ($\mathbf{0.013^*}$) \\
+\texttt{s3\_gradual} [SYNTH] (16f) & $18{,}291 = 18{,}291$ & \textbf{80.39 $\pm$ 0.37} & 79.78 $\pm$ 0.07 & 78.21 $\pm$ 0.48 & 77.63 $\pm$ 0.52 & 78.22 $\pm$ 0.29 & $\mathbf{+0.59}$ ($\mathbf{0.046^*}$) \\
+\texttt{s4\_recurring} [SYNTH] (16f) & $18{,}291 = 18{,}291$ & 77.56 $\pm$ 0.43 & \textbf{79.32 $\pm$ 1.31} & 77.75 $\pm$ 0.94 & 77.51 $\pm$ 0.85 & 77.34 $\pm$ 0.99 & $-0.18$ ($0.783$) \\
+\texttt{s5a\_cicids1pct} (19f) & $18{,}483 = 18{,}483$ & 95.06 $\pm$ 0.18 & \textbf{95.57 $\pm$ 0.12} & 94.81 $\pm$ 0.29 & 94.92 $\pm$ 0.14 & 94.94 $\pm$ 0.21 & $+0.02$ ($0.858$) \\
+\texttt{s5b\_hf\_cicids2017} (78f) & $22{,}259 = 22{,}259$ & 95.97 $\pm$ 0.26 & 96.00 $\pm$ 0.41 & 96.09 $\pm$ 0.25 & 96.20 $\pm$ 0.24 & \textbf{96.29 $\pm$ 0.27} & $+0.10$ ($0.558$) \\
+\texttt{s5c\_oracle\_rf} (200f) & $30{,}067 = 30{,}067$ & 58.17 $\pm$ 0.92 & 64.78 $\pm$ 0.85 & 68.14 $\pm$ 1.98 & 70.21 $\pm$ 0.89 & \textbf{71.79 $\pm$ 0.48} & $\mathbf{+1.59}$ ($d_z=1.40$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

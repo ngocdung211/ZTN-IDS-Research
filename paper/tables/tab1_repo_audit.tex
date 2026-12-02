@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Methodological and Data-Leakage Audit of the Reference ZTN AutoML Repository (\texttt{570a3b5}) and Our Remediations}
+\label{tab:audit}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{4.2cm}p{4.8cm}p{5.5cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Identified Flaw in Reference Notebooks} & \textbf{Scientific Impact} & \textbf{Leakage-Free Remediation in This Work} \\
+\midrule
+1 & Hyperopt HPO tunes \texttt{n\_models} and detector on full \texttt{X\_test, y\_test} before final run & Optimistic test-stream lookahead bias in ``Optimized ARF/SRP'' & Zero test-stream tuning; strictly causal online selection \\
+2 & \texttt{SuccessiveHalvingClassifier} receives already-trained \texttt{model1..7} instances & Double-pass memorization (\texttt{100\%} early round accuracy) & Fresh uncontaminated candidate instantiation per tournament \\
+3 & Drift-triggered AutoFE refits \texttt{SelectKBest} on static \texttt{X\_train} at $t=0$ & Drift feature re-selection is a mathematical no-op & Causal sliding-window re-estimation \& subspace-aligned Drift-PCA \\
+4 & Inverted \texttt{hp.choice} index decoding (\texttt{0/1} swapped between ADWIN and EDDM) & Deploys opposite drift detector from HPO optimum & Explicit causal detector instantiation (\texttt{ADWIN} $\delta=0.002$) \\
+5 & Broken \texttt{ChebyshevOverSampler} regression call \& removed \texttt{DataFrame.append} & Class-imbalance module never executes on either dataset & Causal EMA Class-Balanced Focal Loss ($\gamma=1.5$) \\
+6 & \texttt{EFDT} commented out (runs \texttt{HAT-DDM}); logs cumulative Accuracy only & Misattributes baseline; hides FPR \& lag-1 autocorrelation & True \texttt{EFDT}; reports Macro-F1, Attack F1, FPR, and $\kappa_T$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

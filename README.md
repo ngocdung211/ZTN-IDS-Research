@@ -1,4 +1,4 @@
-# Adaptive Fractional-Order Neural Networks for Concept Drift Adaptation in Zero-Touch Network Security
+# Concept Drift Adaptation in Zero-Touch Networks: A Fractional Neural Approach
 
 Reproducible research workspace investigating **fixed-order and drift-aware variable-order (Type-I Caputo) fractional neural networks** for streaming concept drift adaptation in autonomous Zero-Touch Network (ZTN) intrusion detection and physical-layer authentication.
 
@@ -10,14 +10,22 @@ Reproducible research workspace investigating **fixed-order and drift-aware vari
 |---|---|---|
 | **CP1** | Literature Review, Reference Repo Audit (`570a3b5`), 3-Dataset Leakage-Free Baselines | `APPROVED` |
 | **CP2** | Fixed-Order Caputo L1 Neural Cell (`CaputoL1Cell`), 6/6 Numerical Validation, Failure Analysis | `APPROVED` |
-| **CP3** | Drift-Aware Type-I Variable-Order `Adaptive-FNN`, Matched `Adaptive-ExpNet` Twin, 5-Scenario Study & Ablations | `COMPLETE — PENDING APPROVAL` |
-| **CP4** | IEEE-Style Paper Draft, Publication Figures, Final Reproducibility Audit | `LOCKED` |
+| **CP3** | Drift-Aware Type-I VO `Adaptive-FNN`, Hybrid `SH-CASH`, `PCA`/`SelectK`, `<0.50 ms` Fast Upgrades | `APPROVED` |
+| **CP4** | **17-Page Data Science Final Report (`paper/ZTN_Data_Science_Final_Report_17p.pdf`)**, 2.83M-Flow Scalability, Robustness & IEEE Companion Manuscript | `COMPLETE` |
 
-See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for the live checklist and artifact index.
+See [`paper/ZTN_Data_Science_Final_Report_17p.pdf`](paper/ZTN_Data_Science_Final_Report_17p.pdf) for the **17-page Data Science Final Project Report**, [`paper/ZTN_Adaptive_FNN_IEEE_Manuscript.pdf`](paper/ZTN_Adaptive_FNN_IEEE_Manuscript.pdf) for the two-column IEEE companion paper, [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for the live checklist, and [`docs/cp3/CP3_Rules_of_Thumb_Notes.md`](docs/cp3/CP3_Rules_of_Thumb_Notes.md) for the 10 practitioner design rules.
 
 ---
 
-## Key Results at a Glance (Checkpoint 3)
+## Headline Results at a Glance (Matched `bs=1` & Sub-0.50 ms Real-Time Upgrades)
+
+| Real Chronological ZTN Stream | `ARF-3` | `SH-CASH` (Trees) | **`SH-CASH` (Hybrid)** | **`Adaptive-FNN` (`bs=1`)** | **`Fast-FNN` ($\tau=0.80$)** | **`Fast-FNN + Focal` (Ours)** |
+|---|---:|---:|---:|---:|---:|---:|
+| **`s5a_cicids1pct` (19f)** | 95.98% (`0.05 ms`) | 88.46% | 97.64% | **97.93%** *(PCA-16: 98.17%)* | **97.14% (`0.43 ms` < 0.50 ms)** | **97.55% (`0.57 ms`)** |
+| **`s5b_hf_cicids2017` (78f)** | 97.08% (`0.07 ms`) | 96.98% | 97.99% *(PCA-16: 98.74%)* | **98.85% (#1, FPR 0.49%)** | **98.39% (`0.34 ms` < 0.50 ms)** | **98.58% (`0.46 ms` < 0.50 ms)** |
+| **`s5c_oracle_rf` (200f)** | 90.34% (`0.12 ms`) | 90.78% | **92.65%** | **92.89%** (`+6.48 pp` vs MLP) | **92.37% (`0.50 ms`, 7.5×)** | **92.96% (#1, `0.59 ms`, 6.3×)** |
+
+### Delayed Mini-Batch (`bs=16`) Exact Kernel Isolation (`Adaptive-FNN` vs. `Adaptive-ExpNet` Twin)
 
 All neural and tree models were evaluated under a strict **leakage-free prequential (test-then-train)** protocol across **5 drift scenarios (7 datasets: 4 controlled `[SYNTHETIC]` + 3 real chronological ZTN datasets)** with 3–5 random seeds:
 

@@ -1,12 +1,12 @@
 # Persistent Project Status — ZTN Adaptive Fractional-Order Neural Networks
 
-**Last Updated:** 2026-11-19  
-**Current Checkpoint:** Checkpoint 3 (`COMPLETE — PENDING RESEARCHER APPROVAL`)  
+**Last Updated:** 2026-11-28  
+**Current Checkpoint:** Checkpoint 4 (`COMPLETE — 17-PAGE FINAL REPORT, 2.83M SCALABILITY & REPRODUCIBILITY PACKAGE DELIVERED`)  
 **Approval Status:**
 - CP1: `APPROVED` (2026-11-19)
 - CP2: `APPROVED` (2026-11-19)
-- CP3: `COMPLETE — PENDING APPROVAL`
-- CP4: `LOCKED` (awaits explicit `APPROVE CP3`)
+- CP3: `APPROVED` (2026-11-27)
+- CP4: `COMPLETE` (2026-11-28)
 
 ---
 
@@ -31,10 +31,18 @@
 - [x] Task F: Paired statistical tests (28 pairs: paired $t$-test, 95% CI, Cohen's $d$) (`docs/cp3/CP3_Statistical_Analysis.md`)
 - [x] Task G: Complexity, memory, latency breakdown & Pareto analysis (`docs/cp3/CP3_Complexity_Analysis.md`)
 - [x] Task H: Validation Report & publication-readiness verdict (`docs/cp3/CP3_Validation_Report.md`)
+- [x] Task I (CP3 Extension): Apples-to-apples `bs=1` comparison vs. `ARF-3`, Drift-Aware Hybrid `SH-CASH` (Trees vs. Trees+Neural with exact drift re-selection counts), and causal `PCA` / `SelectKBest` feature selection study across 312 runs (`docs/cp3/CP3_Extension_SHCASH_and_PCA.md`, `src/sh_cash_hybrid.py`, `src/run_cp3_extension.py`, `results/cp3_ext/`)
+- [x] Task J (CP3 System Upgrades A+B+C+D): Sub-0.50 ms event-triggered `FastFNNMirror`, `RegimeMemoryBank` recurring-drift recall, `SubspaceAlignedDriftPCA` ($W_{\text{enc}} P_{\text{old}} P_{\text{new}}^\top$), and `CausalBalancedFocalLoss` across 141 runs + 60 GB AWS ETL blueprint (`docs/cp3/CP3_System_Upgrades_and_AWS_Architecture.md`, `docs/cp3/CP3_Rules_of_Thumb_Notes.md`, `src/cp3_system_upgrades.py`, `src/run_cp3_system_upgrades.py`, `results/cp3_upgrades/`)
 
-## Pending Tasks
-- [ ] Await researcher decision (`APPROVE CP3` or requested revisions)
-- [ ] Checkpoint 4 (LOCKED): IEEE-style research paper draft, publication-grade figures/tables, full reproducibility package, and final quality gate
+### Checkpoint 4 (COMPLETE)
+- [x] **17-Page Data Science Final Project Report** compiled (`paper/ZTN_Data_Science_Final_Report_17p.pdf`, `paper/report_17p.tex`, organized in the exact 6-part exam rubric and trimmed to the highest-impact findings)
+- [x] IEEE Two-Column Companion Manuscript compiled (`paper/ZTN_Adaptive_FNN_IEEE_Manuscript.pdf`, `paper/main.tex`, `paper/references.bib`, `paper/tables/tab1..tab5.tex`)
+- [x] Bucket 2 Deep Analytics & Bucket 3 Operational Robustness, Sensitivity & 2.83M-Flow PyArrow Scalability (`src/extract_bucket2_analytics.py`, `src/run_bucket3_robustness_sensitivity.py`, `src/run_bucket3_scalability.py`, `results/cp4_deep/`)
+- [x] 10 High-DPI (300 DPI PNG + Vector PDF) publication figures (`paper/figures/fig0..fig9`, `src/generate_cp4_paper_assets.py`)
+- [x] Intermediate-Researcher Guide, 60 GB AWS MLOps Blueprint & one-command reproducibility runner (`docs/cp4/CP4_Implementation_Guide.md`, `docs/cp3/CP3_Rules_of_Thumb_Notes.md`, `scripts/reproduce_all.sh`)
+
+## Next Phase (Long-Term Industry Expansion)
+- [ ] Phase 2 MLOps: AWS S3/Glue chronological Zstd-Parquet ETL (`60+ GB` full CICIDS & raw ORACLE RF) $\to$ local PyArrow/CUDA streaming engine $\to$ FastAPI/ONNX production ZTN deployment
 
 ## Standing Researcher Preferences
 1. Clean, modular, intermediate-researcher-friendly Python code with plain-English comments.

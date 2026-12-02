@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\caption{System-Level Upgrades Solving Real-Time CPU Latency ($<0.50\,$ms/sample), Online Class Imbalance, and Subspace Feature Compression Across Real Chronological ZTN Streams (3 Seeds)}
+\label{tab:upgrades}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Configuration} & \textbf{Macro-F1 (\%)} & \textbf{Attack Rec.\ (\%)} & \textbf{FPR (\%)} & \textbf{Latency (ms/s)} & \textbf{Backprop (\%)} & \textbf{Speedup vs.\ v1} \\
+\midrule
+\multirow{5}{*}{\texttt{s5a\_cicids1pct}}
+ & \texttt{ARF-3 (bs=1)} & 95.98 $\pm$ 0.21 & 93.65 & 1.45 & \textbf{0.049} & 100.0\% & --- \\
+ & \texttt{Adaptive-FNN v1 (Full bs=1)} & \textbf{97.93 $\pm$ 0.15} & \textbf{95.78} & \textbf{0.54} & 2.767 & 100.0\% & $1.0\times$ \\
+ & \texttt{Fast-FNN ($\tau=0.80$, Upgrade A)} & 97.14 $\pm$ 0.12 & 93.78 & 0.65 & \textbf{0.429} & \textbf{4.1\%} & $\mathbf{6.5\times}$ \\
+ & \texttt{Fast-FNN + Focal (Upgrades A+D)} & 97.55 $\pm$ 0.21 & 94.97 & 0.63 & 0.571 & 7.1\% & $4.8\times$ \\
+ & \texttt{Drift-PCA-16 vs.\ Static PCA-16 (C)} & \multicolumn{6}{l}{\texttt{97.07\%} vs.\ \texttt{96.96\%} ($+0.11\,$pp; full \texttt{bs=1} \texttt{PCA-16} reaches \textbf{98.17\%})} \\
+\midrule
+\multirow{5}{*}{\texttt{s5b\_hf\_cicids2017}}
+ & \texttt{ARF-3 (bs=1)} & 97.08 $\pm$ 0.21 & 95.54 & 1.48 & \textbf{0.070} & 100.0\% & --- \\
+ & \texttt{Adaptive-FNN v1 (Full bs=1)} & \textbf{98.85 $\pm$ 0.06} & \textbf{98.00} & \textbf{0.49} & 3.039 & 100.0\% & $1.0\times$ \\
+ & \texttt{Fast-FNN ($\tau=0.80$, Upgrade A)} & 98.39 $\pm$ 0.11 & 97.39 & 0.76 & \textbf{0.335} & \textbf{3.0\%} & $\mathbf{9.1\times}$ \\
+ & \texttt{Fast-FNN + Focal (Upgrades A+D)} & 98.58 $\pm$ 0.05 & 97.62 & 0.64 & \textbf{0.461} & 4.2\% & $\mathbf{6.6\times}$ \\
+ & \texttt{PCA-16 (78$\to$16, -79\% feats)} & \multicolumn{6}{l}{\texttt{SH-CASH Hybrid}: \texttt{97.99\% $\to$ \textbf{98.74\%}} ($+0.75\,$pp); \texttt{Drift-PCA-16} beats \texttt{Static}: $+0.08\,$pp} \\
+\midrule
+\multirow{5}{*}{\texttt{s5c\_oracle\_rf}}
+ & \texttt{ARF-3 (bs=1)} & 90.34 $\pm$ 0.72 & 87.91 & 4.65 & \textbf{0.125} & 100.0\% & --- \\
+ & \texttt{Adaptive-FNN v1 (Full bs=1)} & 92.89 $\pm$ 0.67 & 90.01 & 3.07 & 3.740 & 100.0\% & $1.0\times$ \\
+ & \texttt{Fast-FNN ($\tau=0.80$, Upgrade A)} & 92.37 $\pm$ 1.27 & 88.22 & \textbf{3.01} & \textbf{0.502} & \textbf{10.8\%} & $\mathbf{7.5\times}$ \\
+ & \texttt{Fast-FNN + Focal (Upgrades A+D)} & \textbf{92.96 $\pm$ 1.43} & \textbf{90.22} & 3.08 & 0.592 & 12.7\% & $\mathbf{6.3\times}$ \\
+ & \texttt{Drift-PCA-16 \& SelectK-F (Upgrade C)} & \multicolumn{6}{l}{\texttt{Drift-PCA-16} beats \texttt{Static PCA-16} by \textbf{$+1.32\,$pp}; \texttt{SelectK-F} (100f): \textbf{92.87 $\pm$ 0.29\%}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

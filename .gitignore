@@ -21,3 +21,15 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# LaTeX build intermediates (keep compiled Final Report & IEEE Manuscript PDFs)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/main.pdf
+paper/report_17p.pdf
+
+# Temporary binary pickle caches
+results/**/ckpt_*.pkl

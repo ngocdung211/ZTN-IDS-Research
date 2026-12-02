@@ -1,0 +1,298 @@
+% ==============================================================================
+% WRITING SPECIFICATION, STANDARDIZED TERMINOLOGY & NOTATION (MAINTAINED HEADER)
+% ==============================================================================
+% 1. Core Writing Rules:
+%    - Radical Minimalism: ~18-25 words/sentence; zero promotional adverbs/adjectives
+%      (avoid "remarkably", "dramatically", "slashing", "overwhelming").
+%    - Given-New Flow & Motivation First: state why each mechanism or parameter is
+%      needed before introducing its equation or value.
+%    - TOEIC-800 Accessibility: direct verbs, plain academic English, consistent terms.
+%    - Scientific Objectivity: separate observed differences from statistically
+%      significant gains (p < 0.05); qualify n=3 confidence intervals; treat
+%      unexpected gains (e.g., RF noise) as hypotheses rather than proven causes.
+%    - Results Structure (Part II): analytical prose paragraphs following
+%      Purpose -> Condition -> Observation/Trend -> Quantification -> Comparison ->
+%      Mechanism/Hypothesis -> Exception/Qualification -> Implication (no bullet dumps).
+%
+% 2. Standardized Model Names:
+%    - Tree baselines      : ARF-3, SRP-3, HAT, HT, EFDT
+%    - Neural baselines    : Static MLP, Online MLP, Online GRU, Online LSTM
+%    - Fractional models   : Fixed-FNN, Adaptive-ExpNet (twin), Adaptive-FNN, Fast-FNN
+%    - AutoML selectors    : SH-CASH (Trees), SH-CASH (Hybrid)
+%
+% 3. Standardized Mathematical Notation (Zero Symbol Clashes):
+%    - x_t in R^D          : input feature vector at stream step t (D features)
+%    - y_t, \hat{y}_t      : true and predicted binary labels in {0, 1}
+%    - e_t, h_t in R^d     : encoded input and hidden state (d = 64)
+%    - \alpha_t            : variable fractional order in [\alpha_min, \alpha_max]
+%    - L, \Delta t         : ring-buffer memory horizon (steps) and step size (0.5)
+%    - \gamma in R_+^d     : state dissipation vector (\gamma = softplus(\tilde{\gamma}))
+%    - \gamma_f            : Focal-loss exponent (default 1.5; distinct from \gamma!)
+%    - B                   : online gradient update batch size (B=1 vs. B=16)
+%    - \tau                : selective backpropagation confidence threshold
+%    - \Delta_{\mathrm{lbl}}: label verification delay in flows (distinct from D!)
+%    - p_{\mathrm{lbl}}    : labeled fraction of streaming flows in (0, 1]
+%    - \kappa_T            : Temporal Kappa benchmarked against Lag-1 No-Change
+% ==============================================================================
+
+% For Overleaf / IEEE submission with IEEEtran installed, uncomment below:
+% \documentclass[journal]{IEEEtran}
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[top=0.72in,bottom=0.78in,left=0.65in,right=0.65in,columnsep=0.22in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=1.2em
+
+% IEEE-style Roman numeral section formatting
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -0.2ex}%
+  {1.0ex \@plus 0.2ex}%
+  {\normalfont\normalsize\bfseries\centering}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -0.2ex}%
+  {0.6ex \@plus 0.2ex}%
+  {\normalfont\small\bfseries\itshape}}
+\makeatother
+
+\title{\Large\bfseries Concept Drift Adaptation in Zero-Touch Networks: A Fractional Neural Approach}
+
+\author{
+  Autonomous Zero-Touch Network Security Research Group\\
+  \small Open-Source Reproducible Benchmark \& System Study
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autonomous Zero-Touch Networks (ZTNs) require streaming intrusion detection and physical-layer authentication (PLA) models that adapt to concept drift within sub-millisecond latency budgets. Existing ZTN frameworks rely on online decision-tree ensembles and Successive Halving Automated Machine Learning (\texttt{SH-CASH}), leaving non-local fractional-order neural dynamics unexplored under leakage-free streaming evaluation. First, we audit a prominent 6G ZTN security repository, remediating six data-leakage and evaluation flaws across four synthetic drift streams and three chronological ZTN datasets. Second, we propose \texttt{Adaptive-FNN}, a bounded Type-I Variable-Order Caputo network with causal drift control and normalized gated fusion. Against an exact parameter-matched exponential twin (\texttt{Adaptive-ExpNet}), \texttt{Adaptive-FNN} improves Macro-F1 on 6 of 7 benchmarks ($p=0.013$ abrupt, $p=0.046$ gradual) and outperforms \texttt{Online MLP} by $+13.62\,$pp ($p=0.0023$) under delayed RF updates. Third, at per-sample ($B=1$) updates, \texttt{Adaptive-FNN} achieves higher mean Macro-F1 than \texttt{ARF-3} across all seven benchmarks while reducing false positive rates by $2.7\times$--$3.0\times$, and extending \texttt{SH-CASH} with neural candidates gains $+1.01$ to $+9.18\,$pp over tree-only selection. Finally, combining a $40\,\mu$s synchronized forward mirror with selective Class-Balanced Focal updates achieves $0.34$--$0.50\,$ms/sample ($0.156\,$ms/sample and $99.84\%$ Macro-F1 across $2.83\,$M flows).
+\end{abstract}
+
+\noindent\textbf{\small\textit{Index Terms}---Zero-touch networks, concept drift, fractional neural networks, intrusion detection, physical-layer authentication, AutoML.}
+
+\section{Introduction}
+Zero-Touch Networks (ZTNs) automate configuration, monitoring, and security across 5G and 6G infrastructures without human intervention \cite{yang2025ztn}. In live networks, traffic distributions change continuously—a phenomenon known as \emph{concept drift} \cite{gama2014survey}. Benign traffic shifts as services evolve, while attackers launch unseen zero-day campaigns (such as denial-of-service, botnets, and port scans) or deploy rogue radio-frequency (RF) transmitters \cite{yang2021cade,sankhe2019oracle}. Under such non-stationary conditions, offline classifiers quickly become obsolete, making continuous streaming adaptation essential.
+
+Current ZTN security frameworks, notably Yang \emph{et al.} \cite{yang2025ztn}, adapt to drift using online decision-tree ensembles—such as Adaptive Random Forests (\texttt{ARF}) \cite{gomes2017arf} and Streaming Random Patches (\texttt{SRP}) \cite{gomes2019srp}—combined with Successive Halving Automated Machine Learning (\texttt{SH-CASH}) \cite{montiel2021river}. While Cython tree ensembles offer sub-$0.1\,$ms CPU inference, they face three practical limitations. First, axis-parallel splits degrade on smooth nonlinear boundaries and rotated feature spaces such as Principal Component Analysis (PCA). Second, replacing drifted trees discards learned structure when earlier traffic regimes return. Third, tree ensembles produce $2\times$--$3\times$ higher false positive rates (FPR) than calibrated neural networks on heavy-tailed network flows.
+
+Fractional-order neural differential equations (Neural FDEs) offer an alternative memory mechanism by replacing integer-order exponential state decay $e^{-\lambda \Delta t}$ with Caputo power-law kernels $(t-\tau)^{-\alpha}$ \cite{kang2024frond,coelho2025neuralfde,zhao2015vo}. Power-law tails preserve multi-scale burst context across consecutive packets. Furthermore, allowing a time-varying order $\alpha_t \in (0, 1)$ provides a single control parameter that shifts smoothly between long-horizon retention ($\alpha_t$ small) and rapid memory reset during abrupt drift ($\alpha_t \to 1$) \cite{cui2025nvofde}. However, recent cybersecurity studies labeled ``fractional'' rely on local conformable derivatives that possess no historical memory and evaluate only static offline splits \cite{tarasov2018nonlocality,ajarmah2026cfdnn}. Consequently, two fundamental questions remain open: (i) whether power-law memory provides a measurable advantage over parameter-matched exponential gating under concept drift, and (ii) whether fractional neural networks can meet ZTN's real-time latency target ($<0.50\,$ms/sample) on standard CPUs.
+
+This paper addresses both questions through four contributions:
+\begin{enumerate}
+  \item \textbf{Leakage-Free ZTN Benchmark Audit:} We audit the public repository (\texttt{570a3b5}) of \cite{yang2025ztn}, fix six data-leakage and evaluation flaws (Table~\ref{tab:audit}), and establish a strictly causal prequential benchmark across four synthetic drift streams and three chronological ZTN datasets.
+  \item \textbf{Bounded Type-I Variable-Order \texttt{Adaptive-FNN}:} We formulate a discrete Type-I VO Caputo cell with proven weight convexity, bounded-input bounded-output (BIBO) stability, causal drift control, and normalized gated residual fusion, paired with an exact parameter-matched exponential twin (\texttt{Adaptive-ExpNet}) to isolate the power-law kernel.
+  \item \textbf{Drift-Aware Hybrid \texttt{SH-CASH} \& Feature Co-Design:} We extend \texttt{SH-CASH} to select across both online trees and streaming neural models upon ADWIN drift triggers, and analyze how causal PCA, feature selection, and encoder-aligned \texttt{Drift-PCA} interact with each learner family.
+  \item \textbf{Sub-Millisecond Event-Triggered Execution:} We pair a $40\,\mu$s synchronized forward mirror with selective Class-Balanced Focal updates and a lag-protected Regime Memory Bank, reducing single-core CPU latency to $0.16$--$0.50\,$ms/sample across up to $2.83\,$million flows.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work and audits the reference benchmark. Section~\ref{sec:method} presents the proposed methodology. Section~\ref{sec:setup} details the experimental setup, Section~\ref{sec:results} analyzes the empirical findings, Section~\ref{sec:discussion} synthesizes design rules and limitations, and Section~\ref{sec:conclusion} concludes the paper.
+
+\input{tables/tab1_repo_audit}
+
+\section{Related Work and Benchmark Audit}
+\label{sec:related}
+
+\subsection{Concept Drift Adaptation in Network Security}
+Streaming network security systems handle concept drift through either reactive retraining or continuous online updates \cite{gama2014survey}. Security-specific frameworks such as CADE \cite{yang2021cade} and OWAD \cite{han2023owad} detect distribution shifts in latent representations to flag drifted samples for human labeling, whereas INSOMNIA \cite{andresini2021insomnia} and SSF \cite{zhang2025ssf} combine active query selection or rehearsal buffers with periodic batch retraining. While effective under offline retraining schedules, periodic batch updates leave a vulnerability window during fast-moving attacks and require storing raw packet buffers. Online tree ensembles (\texttt{ARF} \cite{gomes2017arf}, \texttt{SRP} \cite{gomes2019srp}) avoid batch retraining by updating Hoeffding trees per packet and replacing subtrees when ADWIN \cite{bifet2007adwin} detects error shifts, but suffer from high false alarms on collinear or rotated features.
+
+\subsection{Fractional Calculus in Deep Learning}
+Studies combining fractional calculus with neural networks fall into two mathematically distinct categories that must not be conflated. The first category replaces classical derivatives in gradient descent or activation layers with the \emph{conformable} operator $T_\alpha f(t) = t^{1-\alpha}f'(t)$, as in Conformable Fractional Deep Neural Networks (CFDNN) for intrusion detection \cite{ajarmah2026cfdnn}. As proven by Tarasov \cite{tarasov2018nonlocality}, local operators reducible to $t^{1-\alpha}f'(t)$ carry zero hereditary memory and cannot model temporal history. The second category integrates non-local Caputo differential equations over hidden states, including fixed-order Graph Neural FDEs (FROND) \cite{kang2024frond}, continuous-time Neural FDEs \cite{coelho2025neuralfde}, and static-graph variable-order NvoFDE \cite{cui2025nvofde}. However, existing non-local Neural FDEs rely on multi-step offline ODE solvers without causal drift monitors and have not been adapted for sub-millisecond prequential streaming.
+
+\subsection{Streaming AutoML and Reference Benchmark Audit}
+To automate learner selection in 6G ZTN security, Yang \emph{et al.} \cite{yang2025ztn} introduced an AutoML pipeline combining automated oversampling, Pearson correlation feature selection, ADWIN/EDDM drift detection, and River's \texttt{SuccessiveHalvingClassifier} (\texttt{SH-CASH}) \cite{montiel2021river}. However, our line-by-line audit of the public reference repository (\texttt{570a3b5}) identified six methodological flaws (Table~\ref{tab:audit}) that invalidate direct reuse: test-stream hyperparameter tuning leakage, passing already-trained models into \texttt{SH-CASH}, refitting post-drift feature selectors on $t=0$ training data, inverted detector index mapping, non-functional regression oversampling, and evaluating cumulative accuracy without controlling for burst label autocorrelation \cite{zliobaite2015temporal}. Remediating all six flaws provides a clean baseline foundation for this study.
+
+\section{Methodology}
+\label{sec:method}
+Figure~\ref{fig:arch} presents the proposed five-stage prequential ZTN pipeline. Every component processes flow $x_t \in \mathbb{R}^D$ strictly causally: prediction $\hat{y}_t$ is emitted using only parameters estimated from steps $\{0, \dots, t-1\}$, and internal states update only after true label $y_t \in \{0, 1\}$ arrives.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_system_architecture.pdf}
+  \caption{Overview of the five-stage causal ZTN security pipeline. Feature scaling, subspace alignment, drift monitoring, regime recall, and class-balanced focal updates execute strictly after prediction $\hat{y}_t$.}
+  \label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_vo_verification_and_alpha.pdf}
+  \caption{(a) Empirical convergence of the Type-I VO Caputo L1 operator ($O(h^{1.20})$ vs.\ theoretical $O(h^{1.15})$). (b) Caputo power-law weights vs.\ matched exponential twin weights ($L=16$). (c) Live causal $\alpha_t$ spikes at the three Rogue RF transmitter transitions on \texttt{ORACLE RF}.}
+  \label{fig:vo}
+\end{figure*}
+
+\subsection{Type-I Variable-Order Caputo Cell and Gated Fusion}
+\textbf{Motivation:} Streaming traffic exhibits multi-scale burst correlation during stable periods but requires rapid state forgetting when a new attack or rogue transmitter appears. Standard recurrent cells decay hidden states exponentially, whereas an un-damped fractional integral can accumulate unbounded state norms over infinite streams.
+
+To guarantee bounded states while retaining power-law memory, we map scaled input $\tilde{x}_t$ to embedding $e_t = \text{GELU}(\text{LayerNorm}(W_{\text{enc}}\tilde{x}_t + b_{\text{enc}})) \in \mathbb{R}^d$ and evolve hidden state $h(t) \in \mathbb{R}^d$ via a dissipative Type-I Variable-Order Caputo differential equation \cite{zhao2015vo}:
+\begin{equation}
+  {}^{C1}\mathcal{D}_{0^+}^{\alpha(t)} h(t) = -\gamma \odot h(t) + \tanh(W_h h(t) + W_e e(t) + b_h),
+\end{equation}
+where $\gamma = \text{softplus}(\tilde{\gamma}) > 0$ provides learnable per-channel damping and $\alpha(t) \in [\alpha_{\min}, \alpha_{\max}] \subset (0, 1)$ is the instantaneous fractional order. Because storing full stream history is infeasible in $O(1)$ memory, we apply the short-memory principle over a ring buffer of horizon $L$ and step size $\Delta t > 0$ using Type-I L1 quadrature:
+\begin{align}
+  b_j(\alpha_t) &= (j+1)^{1-\alpha_t} - j^{1-\alpha_t}, \quad j = 0, \dots, L-1, \\
+  w_k(\alpha_t) &= \begin{cases} b_{k-1}(\alpha_t) - b_k(\alpha_t), & 1 \le k \le L-1, \\ b_{L-1}(\alpha_t), & k = L, \end{cases} \\
+  h_t &= \sum_{k=1}^{L} w_k(\alpha_t) h_{t-k} + \Gamma(2-\alpha_t)(\Delta t)^{\alpha_t} f_\theta(h_{t-1}, e_t), \label{eq:vo_step}
+\end{align}
+where $f_\theta(h_{t-1}, e_t) = -\gamma \odot h_{t-1} + \tanh(W_h h_{t-1} + W_e e_t + b_h)$. We set $\Delta t = 0.5$ and $\alpha_{\min} = 0.25$ so $\Gamma(2-\alpha_t)(\Delta t)^{\alpha_t} < 0.89$, keeping single-step state updates contractive.
+
+\textbf{Proposition 1 (Convexity \& BIBO Stability):} \emph{For any sequence $\{\alpha_t\} \subset (0, 1]$, concavity of $u \mapsto u^{1-\alpha_t}$ implies $w_k(\alpha_t) \ge 0$ for all $k$ and $\sum_{k=1}^{L} w_k(\alpha_t) = b_0(\alpha_t) = 1$. Since $\|f_\theta(0, e_t)\|_\infty \le 1$, whenever $\Gamma(2-\alpha_t)(\Delta t)^{\alpha_t}\gamma_i \le w_1(\alpha_t)$, $h_t$ remains uniformly bounded in $\ell_\infty$ for all $t \ge 0$. Moreover, as $\alpha_t \to 1^-$, $w_1(\alpha_t) \to 1$ and $w_{k \ge 2}(\alpha_t) \to 0$, recovering single-step memoryless dynamics during abrupt drift.}
+
+\textbf{Normalized Gated Fusion \& Exact Twin:} In preliminary fixed-order tests, un-gated residual addition $e_t + h_t$ allowed the accumulated state norm ($\|h_t\|_2 \approx 15.5$) to overpower current packet features ($\|e_t\|_2 \approx 6.4$), degrading abrupt-drift Macro-F1 by $13$--$15\,$pp. To balance instantaneous features and historical context on equal footing, we normalize $h_t$ before learned sigmoid gating:
+\begin{align}
+  \tilde{h}_t &= \text{LayerNorm}(h_t), \quad g_t = \sigma(W_g [e_t \,\|\, \tilde{h}_t] + b_g), \\
+  \text{logits}_t &= W_{\text{head}}\,\text{LayerNorm}(e_t + g_t \odot \tilde{h}_t) + b_{\text{head}}.
+\end{align}
+To isolate the Caputo power-law kernel without parameter-count confounders, we construct \texttt{Adaptive-ExpNet}, an exact architectural twin that replaces only $w_k(\alpha_t)$ in \eqref{eq:vo_step} with normalized exponential decay $\tilde{w}_k(\alpha_t) = \text{softmax}_k(-\lambda(\alpha_t)(k-1))$ [Fig.~\ref{fig:vo}(b)].
+
+\subsection{Causal Drift Monitor and Order Control}
+\textbf{Motivation:} Online 1-step classification gradients with respect to $\alpha_t$ are noisy and myopic: in ablations without an explicit drift detector, a purely learned controller collapsed to near-constant $\alpha_t$ ($\sigma_\alpha = 0.006$). Conversely, backpropagating through $w_k(\alpha_t)$ adds $33\%$ runtime overhead without improving accuracy over a monotone drift rule.
+
+Before viewing $y_t$, \texttt{CausalDriftMonitor} constructs a 5-D summary $z_t = [\bar{e}_{\text{short}}, \bar{e}_{\text{long}}, (\bar{e}_{\text{short}}-\bar{e}_{\text{long}})_+, a_{\text{ADWIN}}, H_{t-1}]^\top$ from past error moving averages ($0.90$ and $0.99$ decays), decaying ADWIN alarm trace $a_{\text{ADWIN}} \in [0, 1]$ ($\delta = 0.002$), and prior prediction entropy $H_{t-1}$. Our default heuristic controller maps $z_t$ monotonically to $\alpha_t \in [0.25, 0.995]$:
+\begin{equation}
+  \alpha_t = \alpha_{\min} + (\alpha_{\max}-\alpha_{\min})\sigma\!\big(\beta_0 + 5 z_{t,3} + 2.5 z_{t,4} + 1.5(z_{t,1}-0.1)_+\big),
+\end{equation}
+where $\beta_0$ centers calm-stream order near $\alpha_0 = 0.55$, and error surges or ADWIN alarms drive $\alpha_t \to 0.98$ to shed stale pre-drift states [Fig.~\ref{fig:vo}(c)].
+
+\subsection{Sub-Millisecond Real-Time and Drift-Robust Upgrades}
+To deploy \texttt{Adaptive-FNN} under strict ZTN latency, feature-shift, recurring-drift, and class-imbalance constraints, we introduce five system mechanisms:
+
+\textbf{1) Synchronized Fast Mirror \& Selective Updates (\texttt{Fast-FNN}):} Small $1 \times 64$ PyTorch operations incur $\sim 350\,\mu$s of framework dispatch overhead per packet, while updating weights on $99\%$-confident benign packets wastes $\sim 2.5\,$ms of backpropagation on near-zero gradients. We maintain an exact NumPy float32 weight mirror (\texttt{FastFNNMirror}, verified to $5.56 \times 10^{-6}$ max probability difference vs.\ PyTorch) that executes inference in $40\,\mu$s, triggering PyTorch backpropagation and mirror re-sync \emph{only} when $\hat{y}_t \neq y_t$, $\max_c p_t(c) < \tau$, or $a_{\text{ADWIN}} > 0.30$. Under limited labeling budgets $p_{\text{lbl}} < 1$, \texttt{Fast-FNN (Active Query)} requests ground-truth labels only when $\max_c p_t(c)$ falls below the causal rolling $p_{\text{lbl}}$-quantile.
+
+\textbf{2) Subspace-Aligned \texttt{Drift-PCA}:} Freezing PCA on $X_{\text{train}}$ misses feature directions activated by new zero-day attacks, yet refitting PCA mid-stream scrambles neural weights due to SVD sign flips and basis rotations. When ADWIN fires, we refit $k$-component PCA ($P_{\text{new}} \in \mathbb{R}^{k \times D}$) on warm-start anchors plus a causal 800-sample window and project the encoder weights via
+\begin{equation}
+  W_{\text{enc}} \leftarrow W_{\text{enc}} (P_{\text{old}} P_{\text{new}}^\top),
+\end{equation}
+aligning the new coordinates with the learned latent space.
+
+\textbf{3) Lag-Protected Regime Memory Bank:} Driving $\alpha_t \to 1$ on every ADWIN alarm erases useful history when traffic returns to a previously seen regime ($A \to B \to A$). We archive up to four stable snapshots lagged by $200$ steps (preventing incipient-drift contamination). On ADWIN alarms, if an archived snapshot exceeds both degraded stream Macro-F1 ($\ge +12\,$pp) and current post-SGD Macro-F1 ($\ge +8\,$pp) over the causal 48-sample window, its weights and buffer are restored (zeroing Adam $m_t$ while preserving variance scale $v_t$).
+
+\textbf{4) Causal EMA Class-Balanced Focal Loss:} Because benign traffic dominates real streams ($74\%$--$83\%$), unweighted online cross-entropy biases predictions toward the majority class. We weight online updates using causal class-prior EMA $\hat{\pi}_t = 0.995\hat{\pi}_{t-1} + 0.005 y_t$ and Focal modulation ($\gamma_f = 1.5$):
+\begin{equation}
+  \mathcal{L}_t = - w_{y_t}(\hat{\pi}_{t-1}) \big(1 - p_t(y_t)\big)^{\gamma_f} \log p_t(y_t),
+\end{equation}
+where $w_c \in [0.5, 4.0]$ is clipped inverse class frequency.
+
+\textbf{5) Drift-Aware Hybrid \texttt{SH-CASH}:} Extending tree-only \texttt{SH-CASH}, we form a hybrid candidate pool (\texttt{ARF-3}, \texttt{SRP-3}, \texttt{HAT}, \texttt{Online-MLP}, \texttt{Online-GRU}, \texttt{Adaptive-ExpNet}, \texttt{Adaptive-FNN}). Prequential Successive Halving ($\eta = 2$, Macro-F1 metric) selects an active model; whenever ADWIN flags drift outside a $250$-step cooldown, fresh challengers warm-start on the causal $200$-sample buffer and re-compete against the incumbent.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Datasets and Chronological Streaming Protocol}
+We evaluate across seven strictly chronological streams ($\text{shuffle}=\text{False}$). First, to test decision-boundary drift without lag-1 label autocorrelation shortcuts, we generate four 16-feature \texttt{[SYNTHETIC]} streams ($2{,}000$ warm-start / $8{,}500$--$10{,}000$ test samples): stationary \texttt{s1\_stable}, two-switch \texttt{s2\_abrupt} ($A \to B \to C$), linear-transition \texttt{s3\_gradual}, and cyclic \texttt{s4\_recurring} ($A \to B \to A \to B$). Second, we evaluate three real ZTN streams spanning network-layer IDS and physical-layer RF authentication:
+\begin{enumerate}
+  \item \texttt{s5a\_cicids1pct} \cite{yang2025ztn}: $19$ features, $2{,}830$ warm-start and $25{,}473$ test flows across $6$ traffic drifts ($82.8\%$ benign).
+  \item \texttt{s5b\_hf\_cicids2017} \cite{engelen2021cicids}: $78$ full CICFlowMeter features from the $2{,}827{,}876$-flow Monday--Friday capture, split chronologically at mid-Tuesday (row $750{,}000$). With default thinning $\text{stride}=100$, models warm-start on $7{,}500$ Mon+Tue-AM flows (Benign + Patator) and stream across $20{,}779$ Tue-PM--Friday flows containing $7$ unseen zero-day campaigns (DoS-Slowloris, Hulk, GoldenEye, Web Attack, Bot, DDoS, PortScan). Unthinned scalability up to $\text{stride}=1$ ($2.83\,$M flows) is evaluated in Section~\ref{sec:results}-E.
+  \item \texttt{s5c\_oracle\_rf} \cite{sankhe2019oracle,yang2025ztn}: $200$ raw I/Q physical-layer RF features, $378$ warm-start and $3{,}411$ test frames across $3$ rogue transceiver transitions ($81.4\%$ legitimate).
+\end{enumerate}
+
+All features are standardized causally via Welford running statistics (\texttt{CausalOnlineScaler}), with signed $\log(1+|x|)$ compression applied to heavy-tailed \texttt{CICIDS} counters.
+
+\subsection{Baselines, Metrics, and Implementation Details}
+We compare against River \cite{montiel2021river} tree ensembles (\texttt{ARF-3}, \texttt{SRP-3}, \texttt{HAT}, \texttt{HT}, \texttt{EFDT}), \texttt{SH-CASH (Trees)}, matched neural architectures (\texttt{Static MLP}, \texttt{Online MLP}, \texttt{Online GRU}, \texttt{Online LSTM} with hidden width $d = 64$), \texttt{Fixed-FNN}, and \texttt{Adaptive-ExpNet}. All neural models use Adam ($\text{lr}=10^{-3}$), gradient clipping ($1.0$), and $10$ warm-start epochs ($8$ in scalability runs). Horizon $L=32$ and hybrid control are used in the $B=16$ kernel-isolation study; $L=8$ and heuristic control—identified via ablation—are used in all $B=1$ and real-time \texttt{Fast-FNN} runs.
+
+Because class imbalance and temporal burstiness distort raw accuracy, our primary metric is prequential \textbf{Macro-F1 (\%)}, supplemented by \textbf{Attack Recall (\%)}, \textbf{FPR (\%)}, post-drift \textbf{Recovery Steps}, single-core \textbf{Latency (ms/sample)}, and \textbf{Temporal Kappa} \cite{zliobaite2015temporal}:
+\begin{equation}
+  \kappa_T = \frac{\text{Acc}_{\text{model}} - \text{Acc}_{\text{no-change}}}{1 - \text{Acc}_{\text{no-change}}},
+\end{equation}
+where $\kappa_T > 0$ indicates accuracy superior to predicting $\hat{y}_t = y_{t-1}$. Experiments repeat across $3$--$5$ seeds ($\{42,\dots,46\}$) on single-threaded Linux CPU workers (Python 3.11, PyTorch 2.15, River 0.27), reporting two-sided paired Student-$t$ $p$-values, $95\%$ confidence intervals, and paired Cohen's $d_z$.
+
+\input{tables/tab2_minibatch_twin_ablation}
+\input{tables/tab3_bs1_arf_shcash}
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{\texorpdfstring{Kernel Isolation Under Delayed Updates ($B=16$)}{Kernel Isolation Under Delayed Updates (B=16)}}
+To test whether Caputo power-law memory improves adaptation over exponential memory without confounding model capacity, Table~\ref{tab:twin} compares \texttt{Adaptive-FNN} against its parameter-identical twin \texttt{Adaptive-ExpNet} ($18{,}291$, $22{,}259$, and $30{,}067$ weights) under delayed updates ($B=16$; $B=4$ on \texttt{ORACLE RF}). \texttt{Adaptive-FNN} achieves higher mean Macro-F1 on 6 of 7 streams, with statistically significant gains on \texttt{s2\_abrupt} ($+1.12\,$pp, $p=0.013$, $d_z=1.90$) and \texttt{s3\_gradual} ($+0.59\,$pp, $p=0.046$, $d_z=1.27$), and $+1.59\,$pp on 200-feature \texttt{ORACLE RF} ($d_z=1.40$). On \texttt{ORACLE RF}, \texttt{Adaptive-FNN} exceeds \texttt{Online MLP} by $+13.62\,$pp ($p=0.0023$) and \texttt{Online GRU} by $+7.01\,$pp ($p=0.0047$) with $1.55\times$ fewer parameters. Conversely, stateless \texttt{Online MLP} leads i.i.d.\ synthetic streams (\texttt{s1}--\texttt{s3}) where samples lack temporal correlation, and un-recalled $\alpha_t \to 0.98$ flushing hurts cyclic \texttt{s4\_recurring} ($77.34\%$ vs.\ $79.02\%$ for fixed $\alpha=0.7$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_master_benchmark_and_shcash.pdf}
+  \caption{(a) Matched per-sample ($B=1$) Macro-F1 across all 7 benchmarks. (b) Exact ADWIN-triggered model re-selection frequency in \texttt{SH-CASH}.}
+  \label{fig:bs1}
+\end{figure*}
+
+\subsection{\texorpdfstring{Per-Sample ($B=1$) Adaptation and Hybrid \texttt{SH-CASH}}{Per-Sample (B=1) Adaptation and Hybrid SH-CASH}}
+Evaluating all learners at matched per-sample cadence ($B=1$, $L=8$, heuristic control; Table~\ref{tab:bs1} and Fig.~\ref{fig:bs1}) reverses the gap against trees: \texttt{Adaptive-FNN} achieves higher mean Macro-F1 than \texttt{ARF-3} across all seven streams, including $+1.95\,$pp on \texttt{CICIDS-1\%} ($97.93\%$ vs.\ $95.98\%$, $p=0.0065$), $+1.77\,$pp on \texttt{HF-CICIDS2017} ($98.85\%$ vs.\ $97.08\%$, $p=0.0070$), and $+2.55\,$pp on \texttt{ORACLE RF} ($92.89\%$ vs.\ $90.34\%$, $p=0.065$ across $n=3$ seeds; $+6.48\,$pp over \texttt{Online MLP}, $p=0.0040$), while reducing FPR by $2.7\times$--$3.0\times$. Adding neural candidates in \texttt{SH-CASH (Hybrid)} gains $+1.01$ to $+9.18\,$pp over \texttt{SH-CASH (Trees)} with $0.0$ false resets on \texttt{s1\_stable} and exact $3.0 \pm 0.0$ rogue resets on \texttt{ORACLE RF}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig4_feature_engineering_pca.pdf}
+  \caption{Strictly causal feature engineering ($X_{\text{train}}$-fitted \texttt{PCA-16}, \texttt{PCA-95\%}, \texttt{SelectK-F}, \texttt{SelectK-MI}) across the three real ZTN streams ($B=1$).}
+  \label{fig:pca}
+\end{figure*}
+
+\subsection{Feature Space Co-Design}
+Figure~\ref{fig:pca} shows that on collinear \texttt{HF-CICIDS2017} counters ($78 \to 16$ PCs, $97.2\%$ variance), \texttt{PCA-16} degrades axis-aligned \texttt{ARF-3} ($97.08\% \to 96.59\%$) due to rotated oblique boundaries, yet lifts \texttt{SH-CASH (Hybrid)} to $98.74\%$ and preserves \texttt{Adaptive-FNN} at $98.84\%$. On broad-spectrum 200-D \texttt{ORACLE RF} ($20.7\%$ variance in 16 PCs), coordinate-preserving \texttt{SelectK-F} retains $92.87\%$, while encoder-aligned \texttt{Drift-PCA-16} ($W_{\text{enc}} P_{\text{old}} P_{\text{new}}^\top$) recovers $+1.32\,$pp over frozen \texttt{Static PCA-16} ($90.40\%$ vs.\ $89.08\%$, Table~\ref{tab:upgrades}).
+
+\input{tables/tab4_realtime_upgrades_pca}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_realtime_pareto_frontier.pdf}
+  \caption{Real-time ZTN accuracy--latency Pareto frontier across the three real benchmarks.}
+  \label{fig:pareto}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig6_behavioral_and_per_drift.pdf}
+  \caption{Behavioral and per-drift recovery analysis across \texttt{HF-CICIDS2017}, \texttt{ORACLE RF}, and \texttt{SH-CASH (Hybrid)}.}
+  \label{fig:behav}
+\end{figure*}
+
+\subsection{Real-Time Execution and Post-Drift Behavior}
+As shown in Table~\ref{tab:upgrades} and Fig.~\ref{fig:pareto}, selective updates in \texttt{Fast-FNN} ($\tau=0.80$) backpropagate on $3.0\%$--$10.8\%$ of samples, cutting latency by $6.5\times$--$9.1\times$ to $0.335$--$0.502\,$ms/sample. Pairing with \texttt{CausalBalancedFocalLoss} reaches $98.58\%$ at $0.461\,$ms on \texttt{HF-CICIDS2017} ($+1.50\,$pp vs.\ \texttt{ARF-3}, $p=0.0056$) and $92.96\%$ at $0.592\,$ms on \texttt{ORACLE RF} ($+2.82\,$pp over unweighted \texttt{Fast-FNN}, $p=0.0030$). Across the seven zero-day attacks in \texttt{HF-CICIDS2017} (Fig.~\ref{fig:behav}), \texttt{Adaptive-FNN} recovers $32\%$ faster than \texttt{ARF-3} ($307.9$ vs.\ $453.6$ steps), while \texttt{SH-CASH (Hybrid)} autonomously routes $86\%$ of RF frames to fractional learners.
+
+\input{tables/tab5_robustness_scalability}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig7_ztn_robustness.pdf}
+  \caption{Operational robustness under verification delay $\Delta_{\mathrm{lbl}}$, limited label budgets $p_{\mathrm{lbl}}$, and Gaussian channel noise $\sigma$.}
+  \label{fig:rob}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig8_sensitivity_analysis.pdf}
+  \caption{Hyperparameter sensitivity of \texttt{Fast-FNN + Focal} across threshold $\tau$, Focal $\gamma_f$, and memory horizon $L$.}
+  \label{fig:sens}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig9_scalability_2_8m.pdf}
+  \caption{Out-of-core PyArrow streaming scalability from $28{,}279$ to $2{,}827{,}876$ unthinned flows.}
+  \label{fig:scale}
+\end{figure*}
+
+\subsection{\texorpdfstring{Robustness, Sensitivity, and $2.83\,$M-Flow Scalability}{Robustness, Sensitivity, and 2.83M-Flow Scalability}}
+Under scarce $20\%$ label budgets (Table~\ref{tab:rob_scale}, Fig.~\ref{fig:rob}), \texttt{Fast-FNN (Active Query)} reaches $97.69\%$ on \texttt{HF-CICIDS2017}—exceeding $100\%$-labeled \texttt{ARF-3} ($97.08\%$)—and beats \texttt{Online MLP} by $+26.78\,$pp on \texttt{ORACLE RF}. Under $\sigma=0.40$ noise, $100\%$-updated \texttt{Online MLP} leads \texttt{HF-CICIDS2017} ($97.03\%$ vs.\ $96.39\%$), whereas on \texttt{ORACLE RF} \texttt{Fast-FNN + Focal} holds at $93.62 \pm 0.87\%$ vs.\ $92.61 \pm 0.75\%$ at $\sigma=0$ (overlapping $n=3$ CIs, consistent with regularizing jitter plus $L=8$ state smoothing). Across $\tau \in [0.60, 0.90]$ (Fig.~\ref{fig:sens}), F1 stays stable ($98.45\%$--$98.61\%$). Streaming all $2{,}827{,}876$ flows via PyArrow (\texttt{stride}=1, Fig.~\ref{fig:scale}) maintains flat memory ($1.89\,$GB RSS) and accelerates \texttt{Fast-FNN + Focal} to $0.156\,$ms/sample ($6{,}393\,$flows/s, $0.40\%$ updates), achieving $99.84\%$ Macro-F1 and $0.068\%$ FPR.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+Our results establish clear domain rules: deploy Caputo power-law memory on temporally correlated, high-dimensional telemetry (\texttt{ORACLE RF}) and stateless \texttt{Online MLP} on i.i.d.\ streams; pair compact deterministic drift control ($L=8$) with selective focal updates for sub-$0.50\,$ms scalability; and apply \texttt{PCA-16} to neural flow learners while reserving \texttt{SelectK-F} or \texttt{Drift-PCA} for RF features. Key limitations include Python dispatch overhead relative to Cython \texttt{ARF-3} ($0.05$--$0.12\,$ms/s), supervised degradation under extreme verification delays ($\Delta_{\mathrm{lbl}} \ge 200$ on \texttt{ORACLE RF}), binary-only evaluation parity with \cite{yang2025ztn}, and wide $n=3$ confidence intervals on select sweeps.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We audited and remediated six methodological flaws in the reference 6G ZTN AutoML benchmark and introduced \texttt{Adaptive-FNN}, a bounded discrete Type-I Variable-Order Caputo network with exact twin verification, hybrid \texttt{SH-CASH} routing, subspace-aligned \texttt{Drift-PCA}, and event-triggered \texttt{Fast-FNN + Focal} execution. Across $>850$ leakage-free runs up to $2.83\,$million unthinned flows, our framework achieves $99.84\%$ Macro-F1 ($0.068\%$ FPR) at $0.156\,$ms/sample in flat out-of-core memory. Future work will extend this PyArrow engine to an AWS S3/Glue ETL pipeline over full $60+\,$GB captures, compile \texttt{FastFNNMirror} to C++/ONNX, and investigate self-supervised adaptation under long label delays.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

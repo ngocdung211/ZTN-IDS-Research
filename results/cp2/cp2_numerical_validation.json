@@ -425,113 +425,113 @@
         "device": "cpu",
         "model": "MLP",
         "n_params": 5954,
-        "infer_ms_per_sample": 0.3723930539563298,
-        "update_ms_per_sample_bs16": 0.3819087613373995,
-        "total_ms_per_sample_bs16": 0.7543018152937293
+        "infer_ms_per_sample": 0.12422978994436562,
+        "update_ms_per_sample_bs16": 0.2093586437695194,
+        "total_ms_per_sample_bs16": 0.333588433713885
       },
       {
         "device": "cpu",
         "model": "GRU",
         "n_params": 26626,
-        "infer_ms_per_sample": 0.23555559595115483,
-        "update_ms_per_sample_bs16": 0.6965298736758996,
-        "total_ms_per_sample_bs16": 0.9320854696270544
+        "infer_ms_per_sample": 0.11758403608109802,
+        "update_ms_per_sample_bs16": 0.28551413255627267,
+        "total_ms_per_sample_bs16": 0.4030981686373707
       },
       {
         "device": "cpu",
         "model": "LSTM",
         "n_params": 34946,
-        "infer_ms_per_sample": 0.29539533401839435,
-        "update_ms_per_sample_bs16": 0.6874204099585768,
-        "total_ms_per_sample_bs16": 0.9828157439769711
+        "infer_ms_per_sample": 0.11369496397674084,
+        "update_ms_per_sample_bs16": 0.2821204499923624,
+        "total_ms_per_sample_bs16": 0.39581541396910325
       },
       {
         "device": "cpu",
         "model": "Fixed-FNN (L=16)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.3254669120069593,
-        "update_ms_per_sample_bs16": 0.7005284613114782,
-        "total_ms_per_sample_bs16": 1.0259953733184375
+        "infer_ms_per_sample": 0.17495438398327678,
+        "update_ms_per_sample_bs16": 0.35766602246440016,
+        "total_ms_per_sample_bs16": 0.5326204064476769
       },
       {
         "device": "cpu",
         "model": "Fixed-FNN (L=32)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.31120921205729246,
-        "update_ms_per_sample_bs16": 0.8420215098885819,
-        "total_ms_per_sample_bs16": 1.1532307219458744
+        "infer_ms_per_sample": 0.1671197219984606,
+        "update_ms_per_sample_bs16": 0.36697362120321486,
+        "total_ms_per_sample_bs16": 0.5340933432016755
       },
       {
         "device": "cpu",
         "model": "Fixed-FNN (L=64)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.5225252162199467,
-        "update_ms_per_sample_bs16": 0.5994124899734743,
-        "total_ms_per_sample_bs16": 1.121937706193421
+        "infer_ms_per_sample": 0.1844065060140565,
+        "update_ms_per_sample_bs16": 0.38145972379425075,
+        "total_ms_per_sample_bs16": 0.5658662298083073
       },
       {
         "device": "cpu",
         "model": "Fixed-FNN (L=128)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.33866033609956503,
-        "update_ms_per_sample_bs16": 0.9176026200293563,
-        "total_ms_per_sample_bs16": 1.2562629561289214
+        "infer_ms_per_sample": 0.17903670202940702,
+        "update_ms_per_sample_bs16": 0.38827646494610235,
+        "total_ms_per_sample_bs16": 0.5673131669755094
       },
       {
         "device": "cuda",
         "model": "MLP",
         "n_params": 5954,
-        "infer_ms_per_sample": 0.35578744602389634,
-        "update_ms_per_sample_bs16": 0.4149702112772502,
-        "total_ms_per_sample_bs16": 0.7707576573011465
+        "infer_ms_per_sample": 0.177538949996233,
+        "update_ms_per_sample_bs16": 0.33358921500621364,
+        "total_ms_per_sample_bs16": 0.5111281650024466
       },
       {
         "device": "cuda",
         "model": "GRU",
         "n_params": 26626,
-        "infer_ms_per_sample": 0.4301440000999719,
-        "update_ms_per_sample_bs16": 0.9358287938812282,
-        "total_ms_per_sample_bs16": 1.3659727939812
+        "infer_ms_per_sample": 0.18711525399703532,
+        "update_ms_per_sample_bs16": 0.39718402753351256,
+        "total_ms_per_sample_bs16": 0.5842992815305479
       },
       {
         "device": "cuda",
         "model": "LSTM",
         "n_params": 34946,
-        "infer_ms_per_sample": 0.35636903205886483,
-        "update_ms_per_sample_bs16": 1.034994727524463,
-        "total_ms_per_sample_bs16": 1.391363759583328
+        "infer_ms_per_sample": 0.18294886394869536,
+        "update_ms_per_sample_bs16": 0.3756511650135508,
+        "total_ms_per_sample_bs16": 0.5586000289622461
       },
       {
         "device": "cuda",
         "model": "Fixed-FNN (L=16)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.9249135598074645,
-        "update_ms_per_sample_bs16": 4.148814145009965,
-        "total_ms_per_sample_bs16": 5.073727704817429
+        "infer_ms_per_sample": 0.3742218940751627,
+        "update_ms_per_sample_bs16": 4.146456991220475,
+        "total_ms_per_sample_bs16": 4.520678885295638
       },
       {
         "device": "cuda",
         "model": "Fixed-FNN (L=32)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.9378349420148879,
-        "update_ms_per_sample_bs16": 2.4389126512687653,
-        "total_ms_per_sample_bs16": 3.3767475932836533
+        "infer_ms_per_sample": 0.3596331520238891,
+        "update_ms_per_sample_bs16": 1.0229134037945187,
+        "total_ms_per_sample_bs16": 1.3825465558184078
       },
       {
         "device": "cuda",
         "model": "Fixed-FNN (L=64)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.8120951119344682,
-        "update_ms_per_sample_bs16": 2.1467227075481787,
-        "total_ms_per_sample_bs16": 2.958817819482647
+        "infer_ms_per_sample": 0.3616721900179982,
+        "update_ms_per_sample_bs16": 0.921092837525066,
+        "total_ms_per_sample_bs16": 1.2827650275430642
       },
       {
         "device": "cuda",
         "model": "Fixed-FNN (L=128)",
         "n_params": 9986,
-        "infer_ms_per_sample": 0.8285519778728485,
-        "update_ms_per_sample_bs16": 2.3103455163072795,
-        "total_ms_per_sample_bs16": 3.138897494180128
+        "infer_ms_per_sample": 0.3712095960509032,
+        "update_ms_per_sample_bs16": 1.052778111261432,
+        "total_ms_per_sample_bs16": 1.4239877073123353
       }
     ]
   }

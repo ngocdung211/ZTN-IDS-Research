@@ -1,0 +1,3716 @@
+[
+  {
+    "exp": "expA",
+    "dataset": "s1_stable",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 79.78,
+    "drift_reselection_count": 0,
+    "drift_reselection_indices": [],
+    "initial_winner": "SRP-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 99.09,
+      "ARF-3": 0.41,
+      "HT": 0.33,
+      "HAT": 0.12,
+      "SRP-5": 0.05
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s1_stable",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 81.06,
+    "drift_reselection_count": 0,
+    "drift_reselection_indices": [],
+    "initial_winner": "SRP-5",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-5": 97.85,
+      "HT": 1.64,
+      "HAT": 0.51
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s1_stable",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 80.64,
+    "drift_reselection_count": 0,
+    "drift_reselection_indices": [],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 97.11,
+      "HT": 2.25,
+      "SRP-3": 0.33,
+      "ARF-3": 0.31
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s1_stable",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 79.82,
+    "drift_reselection_count": 0,
+    "drift_reselection_indices": [],
+    "initial_winner": "SRP-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 99.09,
+      "ARF-3": 0.74,
+      "HAT": 0.17
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s1_stable",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 79.68,
+    "drift_reselection_count": 0,
+    "drift_reselection_indices": [],
+    "initial_winner": "SRP-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 98.74,
+      "HAT": 0.95,
+      "Online-MLP": 0.28,
+      "ARF-3": 0.04
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s1_stable",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 87.53,
+    "drift_reselection_count": 0,
+    "drift_reselection_indices": [],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 99.69,
+      "ARF-3": 0.31
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s2_abrupt",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 75.61,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2565,
+      5927
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2765,
+        "drift_1_winner",
+        "ARF-5"
+      ],
+      [
+        6127,
+        "drift_2_winner",
+        "HT"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-5": 37.59,
+      "HT": 30.48,
+      "HAT": 27.89,
+      "SRP-5": 2.24,
+      "ARF-3": 1.79,
+      "SRP-3": 0.01
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s2_abrupt",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 77.44,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2597,
+      5671
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2797,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        5871,
+        "drift_2_winner",
+        "HT"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 35.34,
+      "HT": 33.55,
+      "HAT": 28.22,
+      "SRP-5": 2.49,
+      "ARF-3": 0.39
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s2_abrupt",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 76.85,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2597,
+      5671
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2797,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        5871,
+        "drift_2_winner",
+        "HT"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 35.85,
+      "HT": 35.78,
+      "HAT": 27.32,
+      "ARF-3": 0.81,
+      "ARF-5": 0.13,
+      "SRP-5": 0.12
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s2_abrupt",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 80.26,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2565,
+      5575,
+      7945
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2765,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        5775,
+        "drift_2_winner",
+        "HAT"
+      ],
+      [
+        8145,
+        "drift_3_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 63.66,
+      "Online-MLP": 34.22,
+      "ARF-3": 1.6,
+      "Adaptive-ExpNet": 0.27,
+      "Online-GRU": 0.21,
+      "SRP-3": 0.04
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s2_abrupt",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 76.11,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2597,
+      5671
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2797,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        5871,
+        "drift_2_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 62.4,
+      "SRP-3": 36.91,
+      "ARF-3": 0.69
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s2_abrupt",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 74.36,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2565,
+      5767
+    ],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ],
+      [
+        2765,
+        "drift_1_winner",
+        "HAT"
+      ],
+      [
+        5967,
+        "drift_2_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 36.54,
+      "ARF-3": 32.52,
+      "Online-MLP": 29.58,
+      "SRP-3": 1.31,
+      "Online-GRU": 0.06
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s3_gradual",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 73.32,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      3685,
+      6439
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        3885,
+        "drift_1_winner",
+        "HAT"
+      ],
+      [
+        6639,
+        "drift_2_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 99.38,
+      "ARF-3": 0.3,
+      "SRP-3": 0.25,
+      "HT": 0.07
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s3_gradual",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 69.88,
+    "drift_reselection_count": 1,
+    "drift_reselection_indices": [
+      3845
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        4045,
+        "drift_1_winner",
+        "SRP-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-5": 50.19,
+      "HAT": 44.84,
+      "SRP-3": 1.94,
+      "HT": 1.66,
+      "ARF-3": 1.18,
+      "ARF-5": 0.2
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s3_gradual",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 71.35,
+    "drift_reselection_count": 1,
+    "drift_reselection_indices": [
+      3141
+    ],
+    "initial_winner": "SRP-5",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-5"
+      ],
+      [
+        3341,
+        "drift_1_winner",
+        "SRP-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-5": 96.96,
+      "SRP-3": 1.88,
+      "ARF-3": 0.41,
+      "HT": 0.38,
+      "HAT": 0.38
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s3_gradual",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 68.71,
+    "drift_reselection_count": 1,
+    "drift_reselection_indices": [
+      3141
+    ],
+    "initial_winner": "SRP-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-3"
+      ],
+      [
+        3341,
+        "drift_1_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 98.84,
+      "ARF-3": 0.74,
+      "HAT": 0.42
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s3_gradual",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 73.28,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      3685,
+      6439
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        3885,
+        "drift_1_winner",
+        "HAT"
+      ],
+      [
+        6639,
+        "drift_2_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 99.36,
+      "ARF-3": 0.34,
+      "SRP-3": 0.29,
+      "Online-GRU": 0.01
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s3_gradual",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 83.72,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2693,
+      5831
+    ],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ],
+      [
+        2893,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        6031,
+        "drift_2_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 99.61,
+      "ARF-3": 0.36,
+      "Online-GRU": 0.03
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s4_recurring",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 76.17,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2149,
+      4647,
+      7049
+    ],
+    "initial_winner": "HT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HT"
+      ],
+      [
+        2349,
+        "drift_1_winner",
+        "HAT"
+      ],
+      [
+        4847,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        7249,
+        "drift_3_winner",
+        "SRP-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-5": 26.33,
+      "HAT": 25.87,
+      "SRP-3": 24.85,
+      "HT": 22.68,
+      "ARF-3": 0.23,
+      "ARF-5": 0.03
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s4_recurring",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 76.69,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2149,
+      4583,
+      7049
+    ],
+    "initial_winner": "SRP-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-3"
+      ],
+      [
+        2349,
+        "drift_1_winner",
+        "HT"
+      ],
+      [
+        4783,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        7249,
+        "drift_3_winner",
+        "SRP-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 46.83,
+      "SRP-5": 27.49,
+      "HT": 24.62,
+      "HAT": 0.89,
+      "ARF-3": 0.16
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s4_recurring",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 74.57,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2149,
+      4711,
+      7177
+    ],
+    "initial_winner": "HT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HT"
+      ],
+      [
+        2349,
+        "drift_1_winner",
+        "SRP-5"
+      ],
+      [
+        4911,
+        "drift_2_winner",
+        "HT"
+      ],
+      [
+        7377,
+        "drift_3_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "HT": 48.13,
+      "SRP-5": 26.18,
+      "HAT": 23.4,
+      "SRP-3": 2.17,
+      "ARF-5": 0.13
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s4_recurring",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 77.55,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2213,
+      7047
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        2413,
+        "drift_1_winner",
+        "HAT"
+      ],
+      [
+        7247,
+        "drift_2_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 50.55,
+      "SRP-3": 28.03,
+      "Online-GRU": 20.31,
+      "Adaptive-FNN": 0.43,
+      "ARF-3": 0.38,
+      "Online-MLP": 0.26,
+      "Adaptive-ExpNet": 0.04
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s4_recurring",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 72.44,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2373,
+      4647,
+      7177
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2573,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        4847,
+        "drift_2_winner",
+        "HAT"
+      ],
+      [
+        7377,
+        "drift_3_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "HAT": 48.38,
+      "SRP-3": 48.17,
+      "Online-GRU": 2.07,
+      "Online-MLP": 1.02,
+      "ARF-3": 0.21,
+      "Adaptive-FNN": 0.15
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s4_recurring",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 77.44,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2117,
+      4583,
+      7113
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        2317,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        4783,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        7313,
+        "drift_3_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 26.34,
+      "Online-GRU": 25.55,
+      "Online-MLP": 24.22,
+      "HAT": 22.32,
+      "ARF-3": 1.58
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 75.31,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      1765,
+      10727,
+      14249,
+      15147,
+      18925,
+      21647,
+      23921
+    ],
+    "initial_winner": "ARF-5",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-5"
+      ],
+      [
+        1965,
+        "drift_1_winner",
+        "SRP-5"
+      ],
+      [
+        10927,
+        "drift_2_winner",
+        "HT"
+      ],
+      [
+        14449,
+        "drift_3_winner",
+        "HT"
+      ],
+      [
+        15347,
+        "drift_4_winner",
+        "HT"
+      ],
+      [
+        19125,
+        "drift_5_winner",
+        "HT"
+      ],
+      [
+        21847,
+        "drift_6_winner",
+        "SRP-3"
+      ],
+      [
+        24121,
+        "drift_7_winner",
+        "ARF-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "HT": 43.03,
+      "SRP-5": 35.5,
+      "ARF-5": 11.64,
+      "SRP-3": 8.72,
+      "ARF-3": 1.11
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 96.06,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      1765,
+      8935,
+      14249,
+      16139,
+      18925,
+      21679,
+      23889
+    ],
+    "initial_winner": "ARF-5",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-5"
+      ],
+      [
+        1965,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        9135,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        14449,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        16339,
+        "drift_4_winner",
+        "SRP-5"
+      ],
+      [
+        19125,
+        "drift_5_winner",
+        "ARF-3"
+      ],
+      [
+        21879,
+        "drift_6_winner",
+        "ARF-5"
+      ],
+      [
+        24089,
+        "drift_7_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 68.06,
+      "ARF-5": 14.54,
+      "SRP-5": 11.38,
+      "SRP-3": 5.57,
+      "HT": 0.44,
+      "HAT": 0.01
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 94.0,
+    "drift_reselection_count": 9,
+    "drift_reselection_indices": [
+      1765,
+      10727,
+      14249,
+      16715,
+      18925,
+      19535,
+      21681,
+      22387,
+      23861
+    ],
+    "initial_winner": "ARF-5",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-5"
+      ],
+      [
+        1965,
+        "drift_1_winner",
+        "SRP-5"
+      ],
+      [
+        10927,
+        "drift_2_winner",
+        "HT"
+      ],
+      [
+        14449,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        16915,
+        "drift_4_winner",
+        "HAT"
+      ],
+      [
+        19125,
+        "drift_5_winner",
+        "HAT"
+      ],
+      [
+        19735,
+        "drift_6_winner",
+        "SRP-3"
+      ],
+      [
+        21881,
+        "drift_7_winner",
+        "HT"
+      ],
+      [
+        22587,
+        "drift_8_winner",
+        "HAT"
+      ],
+      [
+        24061,
+        "drift_9_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-5": 34.93,
+      "HAT": 26.33,
+      "HT": 17.28,
+      "SRP-3": 14.27,
+      "ARF-5": 6.14,
+      "ARF-3": 1.06
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 96.7,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      9509,
+      14311,
+      16169,
+      18923,
+      21709,
+      22415
+    ],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ],
+      [
+        9709,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        14511,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        16369,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        19123,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        21909,
+        "drift_5_winner",
+        "HAT"
+      ],
+      [
+        22615,
+        "drift_6_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 73.41,
+      "HAT": 13.47,
+      "ARF-3": 13.11,
+      "Adaptive-ExpNet": 0.0
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 98.11,
+    "drift_reselection_count": 4,
+    "drift_reselection_indices": [
+      12325,
+      16135,
+      18985,
+      21867
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        12525,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        16335,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        19185,
+        "drift_3_winner",
+        "Online-GRU"
+      ],
+      [
+        22067,
+        "drift_4_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 73.16,
+      "Adaptive-ExpNet": 13.91,
+      "SRP-3": 11.55,
+      "ARF-3": 1.28,
+      "Online-MLP": 0.11
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 98.1,
+    "drift_reselection_count": 5,
+    "drift_reselection_indices": [
+      9221,
+      14279,
+      16137,
+      18923,
+      21901
+    ],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ],
+      [
+        9421,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        14479,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        16337,
+        "drift_3_winner",
+        "Online-GRU"
+      ],
+      [
+        19123,
+        "drift_4_winner",
+        "Online-GRU"
+      ],
+      [
+        22101,
+        "drift_5_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 62.32,
+      "Online-GRU": 36.53,
+      "ARF-3": 1.15
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 96.74,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      2757,
+      5639,
+      7561,
+      9355,
+      15917,
+      17679,
+      18897
+    ],
+    "initial_winner": "HT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HT"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "ARF-5"
+      ],
+      [
+        5839,
+        "drift_2_winner",
+        "ARF-5"
+      ],
+      [
+        7761,
+        "drift_3_winner",
+        "HT"
+      ],
+      [
+        9555,
+        "drift_4_winner",
+        "HT"
+      ],
+      [
+        16117,
+        "drift_5_winner",
+        "HAT"
+      ],
+      [
+        17879,
+        "drift_6_winner",
+        "HAT"
+      ],
+      [
+        19097,
+        "drift_7_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "HT": 53.22,
+      "ARF-5": 21.57,
+      "HAT": 14.61,
+      "ARF-3": 10.6
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 97.44,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      2757,
+      5383,
+      7657,
+      12843,
+      15885,
+      18831
+    ],
+    "initial_winner": "HT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HT"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        5583,
+        "drift_2_winner",
+        "SRP-5"
+      ],
+      [
+        7857,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        13043,
+        "drift_4_winner",
+        "SRP-3"
+      ],
+      [
+        16085,
+        "drift_5_winner",
+        "HT"
+      ],
+      [
+        19031,
+        "drift_6_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 60.75,
+      "HT": 27.46,
+      "SRP-5": 10.65,
+      "ARF-3": 1.08,
+      "HAT": 0.04,
+      "ARF-5": 0.03
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 96.76,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      2757,
+      5351,
+      6921,
+      10475,
+      15885,
+      18831,
+      20273
+    ],
+    "initial_winner": "HT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HT"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "SRP-5"
+      ],
+      [
+        5551,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        7121,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        10675,
+        "drift_4_winner",
+        "SRP-3"
+      ],
+      [
+        16085,
+        "drift_5_winner",
+        "HT"
+      ],
+      [
+        19031,
+        "drift_6_winner",
+        "SRP-3"
+      ],
+      [
+        20473,
+        "drift_7_winner",
+        "ARF-5"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 56.65,
+      "HT": 27.7,
+      "SRP-5": 12.23,
+      "ARF-5": 2.27,
+      "ARF-3": 1.11,
+      "HAT": 0.04
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 98.04,
+    "drift_reselection_count": 4,
+    "drift_reselection_indices": [
+      2757,
+      15879,
+      18825,
+      20299
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        16079,
+        "drift_2_winner",
+        "HAT"
+      ],
+      [
+        19025,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        20499,
+        "drift_4_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 63.16,
+      "ARF-3": 16.52,
+      "HAT": 14.12,
+      "SRP-3": 6.2
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 98.05,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2757,
+      15879,
+      18825
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        16079,
+        "drift_2_winner",
+        "HAT"
+      ],
+      [
+        19025,
+        "drift_3_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 62.6,
+      "HAT": 14.16,
+      "ARF-3": 14.14,
+      "SRP-3": 9.09,
+      "Online-MLP": 0.01
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 97.9,
+    "drift_reselection_count": 4,
+    "drift_reselection_indices": [
+      2757,
+      15879,
+      18825,
+      20299
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        16079,
+        "drift_2_winner",
+        "HAT"
+      ],
+      [
+        19025,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        20499,
+        "drift_4_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 64.3,
+      "ARF-3": 20.53,
+      "HAT": 14.3,
+      "Online-MLP": 0.72,
+      "Adaptive-ExpNet": 0.16
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 42,
+    "macro_f1": 90.85,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 97.3,
+      "SRP-3": 1.26,
+      "ARF-5": 0.5,
+      "SRP-5": 0.47,
+      "HAT": 0.44,
+      "HT": 0.03
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 43,
+    "macro_f1": 91.35,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "SRP-5",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-5"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 75.32,
+      "SRP-5": 22.93,
+      "SRP-3": 1.5,
+      "HAT": 0.23,
+      "HT": 0.03
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "none",
+    "model": "SH-CASH (Trees)",
+    "seed": 44,
+    "macro_f1": 90.14,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "SRP-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "SRP-3"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "ARF-5"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "SRP-3": 60.77,
+      "ARF-5": 22.1,
+      "ARF-3": 16.68,
+      "HAT": 0.41,
+      "HT": 0.03
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 93.2,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-ExpNet",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-ExpNet"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 55.23,
+      "Adaptive-FNN": 42.89,
+      "ARF-3": 0.97,
+      "SRP-3": 0.91
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 92.73,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 39.08,
+      "ARF-3": 37.23,
+      "Adaptive-FNN": 22.54,
+      "SRP-3": 1.14
+    }
+  },
+  {
+    "exp": "expA",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "none",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 92.02,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 97.19,
+      "SRP-3": 1.26,
+      "ARF-3": 0.97,
+      "Adaptive-ExpNet": 0.59
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 96.46,
+    "drift_reselection_count": 8,
+    "drift_reselection_indices": [
+      901,
+      1895,
+      12873,
+      14251,
+      16141,
+      18959,
+      21681,
+      23859
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        1101,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        2095,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        13073,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        14451,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        16341,
+        "drift_5_winner",
+        "SRP-3"
+      ],
+      [
+        19159,
+        "drift_6_winner",
+        "ARF-3"
+      ],
+      [
+        21881,
+        "drift_7_winner",
+        "ARF-3"
+      ],
+      [
+        24059,
+        "drift_8_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 63.09,
+      "Online-MLP": 17.74,
+      "SRP-3": 16.17,
+      "HAT": 2.54,
+      "Online-GRU": 0.43,
+      "Adaptive-ExpNet": 0.02
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 97.42,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      7877,
+      14279,
+      16137,
+      18923,
+      21709,
+      24239
+    ],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ],
+      [
+        8077,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        14479,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        16337,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        19123,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        21909,
+        "drift_5_winner",
+        "ARF-3"
+      ],
+      [
+        24439,
+        "drift_6_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 73.8,
+      "ARF-3": 21.39,
+      "HAT": 4.79,
+      "Adaptive-ExpNet": 0.02
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 96.62,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      901,
+      5927,
+      12745,
+      14251,
+      16173,
+      18927,
+      21649
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        1101,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        6127,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        12945,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        14451,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        16373,
+        "drift_5_winner",
+        "ARF-3"
+      ],
+      [
+        19127,
+        "drift_6_winner",
+        "ARF-3"
+      ],
+      [
+        21849,
+        "drift_7_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 69.08,
+      "Adaptive-FNN": 14.72,
+      "Online-MLP": 7.73,
+      "SRP-3": 5.87,
+      "HAT": 2.53,
+      "Online-GRU": 0.08
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 98.11,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      901,
+      7047,
+      12873,
+      14251,
+      19309,
+      21711
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        1101,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        7247,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        13073,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        14451,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        19509,
+        "drift_5_winner",
+        "Online-GRU"
+      ],
+      [
+        21911,
+        "drift_6_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 53.43,
+      "Online-GRU": 24.17,
+      "Online-MLP": 19.88,
+      "HAT": 2.53
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 98.06,
+    "drift_reselection_count": 5,
+    "drift_reselection_indices": [
+      6725,
+      12871,
+      14249,
+      19627,
+      21869
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        6925,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        13071,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        14449,
+        "drift_3_winner",
+        "Online-MLP"
+      ],
+      [
+        19827,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        22069,
+        "drift_5_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 51.17,
+      "Online-MLP": 43.77,
+      "SRP-3": 5.06,
+      "Adaptive-FNN": 0.0
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 98.08,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      901,
+      7367,
+      14345,
+      16011,
+      18925,
+      21871
+    ],
+    "initial_winner": "HAT",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "HAT"
+      ],
+      [
+        1101,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        7567,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        14545,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        16211,
+        "drift_4_winner",
+        "ARF-3"
+      ],
+      [
+        19125,
+        "drift_5_winner",
+        "Online-MLP"
+      ],
+      [
+        22071,
+        "drift_6_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 78.39,
+      "ARF-3": 12.91,
+      "SRP-3": 6.17,
+      "HAT": 2.53
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 97.07,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      10213,
+      12743,
+      14249,
+      18283,
+      20045,
+      21679
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        10413,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        12943,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        14449,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        18483,
+        "drift_4_winner",
+        "ARF-3"
+      ],
+      [
+        20245,
+        "drift_5_winner",
+        "ARF-3"
+      ],
+      [
+        21879,
+        "drift_6_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 63.73,
+      "ARF-3": 35.61,
+      "Online-MLP": 0.61,
+      "Adaptive-ExpNet": 0.03,
+      "Adaptive-FNN": 0.02,
+      "SRP-3": 0.0
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 97.74,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      9541,
+      13159,
+      14377,
+      16171,
+      18925,
+      21711,
+      25169
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        9741,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        13359,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        14577,
+        "drift_3_winner",
+        "Online-GRU"
+      ],
+      [
+        16371,
+        "drift_4_winner",
+        "Online-GRU"
+      ],
+      [
+        19125,
+        "drift_5_winner",
+        "Online-GRU"
+      ],
+      [
+        21911,
+        "drift_6_winner",
+        "Online-MLP"
+      ],
+      [
+        25369,
+        "drift_7_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 84.53,
+      "Online-MLP": 14.21,
+      "ARF-3": 1.15,
+      "SRP-3": 0.11
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 97.33,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      8005,
+      12743,
+      14249,
+      16139,
+      18925,
+      21711,
+      23857
+    ],
+    "initial_winner": "Online-MLP",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-MLP"
+      ],
+      [
+        8205,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        12943,
+        "drift_2_winner",
+        "ARF-3"
+      ],
+      [
+        14449,
+        "drift_3_winner",
+        "Online-MLP"
+      ],
+      [
+        16339,
+        "drift_4_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        19125,
+        "drift_5_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        21911,
+        "drift_6_winner",
+        "SRP-3"
+      ],
+      [
+        24057,
+        "drift_7_winner",
+        "ARF-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 56.58,
+      "Adaptive-ExpNet": 22.34,
+      "ARF-3": 13.2,
+      "SRP-3": 7.86,
+      "Online-GRU": 0.02
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 97.58,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      9861,
+      14279,
+      16169,
+      18923,
+      21709,
+      23887
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        10061,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        14479,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        16369,
+        "drift_3_winner",
+        "SRP-3"
+      ],
+      [
+        19123,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        21909,
+        "drift_5_winner",
+        "ARF-3"
+      ],
+      [
+        24087,
+        "drift_6_winner",
+        "SRP-3"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 63.12,
+      "SRP-3": 17.58,
+      "Online-MLP": 10.69,
+      "ARF-3": 8.6,
+      "Adaptive-ExpNet": 0.01
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 97.72,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      10661,
+      14279,
+      16169,
+      18923,
+      21869,
+      24335
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        10861,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        14479,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        16369,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        19123,
+        "drift_4_winner",
+        "Online-MLP"
+      ],
+      [
+        22069,
+        "drift_5_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        24535,
+        "drift_6_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 62.61,
+      "Adaptive-FNN": 13.9,
+      "Online-MLP": 11.64,
+      "HAT": 10.89,
+      "ARF-3": 0.96,
+      "Adaptive-ExpNet": 0.0
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5a_cicids1pct",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 96.69,
+    "drift_reselection_count": 7,
+    "drift_reselection_indices": [
+      10245,
+      14311,
+      16137,
+      18923,
+      21197,
+      22095,
+      23857
+    ],
+    "initial_winner": "Online-GRU",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Online-GRU"
+      ],
+      [
+        10445,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        14511,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        16337,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        19123,
+        "drift_4_winner",
+        "ARF-3"
+      ],
+      [
+        21397,
+        "drift_5_winner",
+        "SRP-3"
+      ],
+      [
+        22295,
+        "drift_6_winner",
+        "SRP-3"
+      ],
+      [
+        24057,
+        "drift_7_winner",
+        "HAT"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 62.31,
+      "ARF-3": 21.03,
+      "SRP-3": 10.45,
+      "HAT": 6.21
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 98.43,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2757,
+      5607,
+      15881
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        5807,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 72.62,
+      "ARF-3": 13.33,
+      "Online-GRU": 12.93,
+      "Online-MLP": 0.78,
+      "SRP-3": 0.29,
+      "HAT": 0.06
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 98.53,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2757,
+      7303,
+      15881
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        7503,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 62.22,
+      "Online-MLP": 23.33,
+      "ARF-3": 13.7,
+      "SRP-3": 0.76
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 98.57,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2757,
+      5607,
+      15881
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        5807,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 49.37,
+      "Online-MLP": 23.86,
+      "Online-GRU": 13.4,
+      "ARF-3": 13.3,
+      "SRP-3": 0.07
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 98.7,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2757,
+      13927,
+      15881
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        14127,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 62.86,
+      "Online-GRU": 23.42,
+      "ARF-3": 13.37,
+      "SRP-3": 0.34,
+      "Adaptive-ExpNet": 0.01
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 98.69,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      2757,
+      13895,
+      15881
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        14095,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 62.45,
+      "Online-MLP": 23.23,
+      "ARF-3": 13.3,
+      "SRP-3": 1.02
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 98.83,
+    "drift_reselection_count": 2,
+    "drift_reselection_indices": [
+      2757,
+      15879
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        16079,
+        "drift_2_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 85.79,
+      "ARF-3": 13.28,
+      "Online-MLP": 0.88,
+      "HAT": 0.02,
+      "SRP-3": 0.02
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 97.74,
+    "drift_reselection_count": 5,
+    "drift_reselection_indices": [
+      2757,
+      5351,
+      7817,
+      11947,
+      15885
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        5551,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        8017,
+        "drift_3_winner",
+        "ARF-3"
+      ],
+      [
+        12147,
+        "drift_4_winner",
+        "ARF-3"
+      ],
+      [
+        16085,
+        "drift_5_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 51.97,
+      "Online-GRU": 34.82,
+      "SRP-3": 13.12,
+      "Online-MLP": 0.09
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 98.64,
+    "drift_reselection_count": 4,
+    "drift_reselection_indices": [
+      2757,
+      5575,
+      13609,
+      15883
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        5775,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        13809,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        16083,
+        "drift_4_winner",
+        "Online-GRU"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 49.98,
+      "Online-GRU": 35.81,
+      "ARF-3": 13.3,
+      "Online-MLP": 0.84,
+      "SRP-3": 0.07
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 97.85,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      2757,
+      5607,
+      15881,
+      17771,
+      18829,
+      20271
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-GRU"
+      ],
+      [
+        5807,
+        "drift_2_winner",
+        "Online-GRU"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        17971,
+        "drift_4_winner",
+        "SRP-3"
+      ],
+      [
+        19029,
+        "drift_5_winner",
+        "HAT"
+      ],
+      [
+        20471,
+        "drift_6_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-GRU": 63.01,
+      "HAT": 14.46,
+      "ARF-3": 13.55,
+      "SRP-3": 6.5,
+      "Online-MLP": 2.48,
+      "Adaptive-ExpNet": 0.0
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 97.4,
+    "drift_reselection_count": 6,
+    "drift_reselection_indices": [
+      2757,
+      5383,
+      7529,
+      9451,
+      15885,
+      20335
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "SRP-3"
+      ],
+      [
+        5583,
+        "drift_2_winner",
+        "SRP-3"
+      ],
+      [
+        7729,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        9651,
+        "drift_4_winner",
+        "ARF-3"
+      ],
+      [
+        16085,
+        "drift_5_winner",
+        "Online-GRU"
+      ],
+      [
+        20535,
+        "drift_6_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "ARF-3": 44.33,
+      "SRP-3": 22.37,
+      "Online-GRU": 21.04,
+      "HAT": 9.65,
+      "Online-MLP": 2.41,
+      "Adaptive-ExpNet": 0.21
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 93.07,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 97.16,
+      "SRP-3": 1.11,
+      "ARF-3": 0.97,
+      "Adaptive-ExpNet": 0.76
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 92.32,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 97.86,
+      "SRP-3": 1.11,
+      "ARF-3": 0.97,
+      "Online-MLP": 0.06
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "pca_95",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 91.63,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-ExpNet",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-ExpNet"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 95.4,
+      "SRP-3": 2.76,
+      "ARF-3": 0.97,
+      "Adaptive-FNN": 0.64,
+      "HAT": 0.23
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 98.01,
+    "drift_reselection_count": 4,
+    "drift_reselection_indices": [
+      2757,
+      13575,
+      15881,
+      17419
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        13775,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        17619,
+        "drift_4_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 77.98,
+      "ARF-3": 13.58,
+      "HAT": 7.55,
+      "SRP-3": 0.69,
+      "Adaptive-ExpNet": 0.21
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 92.52,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 97.95,
+      "ARF-3": 1.11,
+      "SRP-3": 0.94
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 92.48,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 55.29,
+      "Adaptive-ExpNet": 42.83,
+      "ARF-3": 0.97,
+      "SRP-3": 0.88,
+      "Online-GRU": 0.03
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5b_hf_cicids2017",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 97.76,
+    "drift_reselection_count": 5,
+    "drift_reselection_indices": [
+      2757,
+      13799,
+      15881,
+      17419,
+      18829
+    ],
+    "initial_winner": "ARF-3",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "ARF-3"
+      ],
+      [
+        2957,
+        "drift_1_winner",
+        "Online-MLP"
+      ],
+      [
+        13999,
+        "drift_2_winner",
+        "Online-MLP"
+      ],
+      [
+        16081,
+        "drift_3_winner",
+        "HAT"
+      ],
+      [
+        17619,
+        "drift_4_winner",
+        "SRP-3"
+      ],
+      [
+        19029,
+        "drift_5_winner",
+        "Online-MLP"
+      ]
+    ],
+    "model_usage_pct": {
+      "Online-MLP": 70.91,
+      "ARF-3": 13.3,
+      "SRP-3": 8.06,
+      "HAT": 7.55,
+      "Adaptive-ExpNet": 0.18
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "pca_16",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 92.56,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-ExpNet": 75.84,
+      "Adaptive-FNN": 22.69,
+      "ARF-3": 0.97,
+      "SRP-3": 0.5
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 92.45,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 71.33,
+      "Adaptive-ExpNet": 22.57,
+      "ARF-3": 5.07,
+      "SRP-3": 1.03
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 92.16,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 75.61,
+      "Adaptive-ExpNet": 18.41,
+      "ARF-3": 4.84,
+      "SRP-3": 1.14
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "selectk_f",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 92.64,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-ExpNet"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 55.47,
+      "Adaptive-ExpNet": 42.48,
+      "SRP-3": 1.08,
+      "ARF-3": 0.97
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 42,
+    "macro_f1": 92.68,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "ARF-3"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 66.08,
+      "ARF-3": 32.92,
+      "SRP-3": 0.94,
+      "Adaptive-ExpNet": 0.06
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 43,
+    "macro_f1": 92.21,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 93.73,
+      "Adaptive-ExpNet": 4.05,
+      "SRP-3": 1.26,
+      "ARF-3": 0.97
+    }
+  },
+  {
+    "exp": "expB",
+    "dataset": "s5c_oracle_rf",
+    "fe_method": "selectk_mi",
+    "model": "SH-CASH (Hybrid)",
+    "seed": 44,
+    "macro_f1": 92.4,
+    "drift_reselection_count": 3,
+    "drift_reselection_indices": [
+      837,
+      1927,
+      2697
+    ],
+    "initial_winner": "Adaptive-FNN",
+    "selection_history": [
+      [
+        299,
+        "initial_sh",
+        "Adaptive-FNN"
+      ],
+      [
+        1037,
+        "drift_1_winner",
+        "Adaptive-FNN"
+      ],
+      [
+        2127,
+        "drift_2_winner",
+        "Adaptive-ExpNet"
+      ],
+      [
+        2897,
+        "drift_3_winner",
+        "Adaptive-FNN"
+      ]
+    ],
+    "model_usage_pct": {
+      "Adaptive-FNN": 71.65,
+      "Adaptive-ExpNet": 22.22,
+      "ARF-3": 4.95,
+      "SRP-3": 1.06,
+      "Online-MLP": 0.12
+    }
+  }
+]

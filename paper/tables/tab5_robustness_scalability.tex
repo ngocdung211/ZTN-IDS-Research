@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{ZTN Operational Robustness (Delayed/Limited Labels \& RF Noise) and Out-of-Core PyArrow Scalability Up to $2.83\,$Million Unthinned Flows}
+\label{tab:rob_scale}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Evaluation Dimension} & \textbf{Condition / Scale} & \textbf{Dataset} & \textbf{ARF-3} & \textbf{Online MLP} & \textbf{Fast-FNN + Focal} & \textbf{Fast-FNN (Active Query)} & \textbf{Key Operational Takeaway} \\
+\midrule
+\multirow{2}{*}{\textbf{Label Delay ($D$)}}
+ & $D = 50$ flows & \texttt{HF-CICIDS} / \texttt{ORACLE} & 95.25 / 74.56 & \textbf{97.31} / 70.41 & 97.10 / \textbf{75.63} & --- & Beats \texttt{ARF-3} on both layers ($+1.85 / +1.07\,$pp) \\
+ & $D = 200$ flows & \texttt{HF-CICIDS} / \texttt{ORACLE} & 92.27 / 42.72 & \textbf{94.28} / 42.51 & 92.58 / \textbf{43.97} & --- & Severe delay ($D \approx 0.2 T_{\text{regime}}$) degrades all learners \\
+\midrule
+\multirow{2}{*}{\textbf{Label Budget ($p$)}}
+ & $p = 20\%$ ($5\times$ fewer) & \texttt{HF-CICIDS} / \texttt{ORACLE} & 93.05 / 59.05 & 96.30 / 48.58 & 96.22 / 69.21 & \textbf{97.69} / \textbf{75.36} & Beats $100\%$-labeled \texttt{ARF-3} (\texttt{97.08\%}) on \texttt{HF-CICIDS}! \\
+ & $p = 10\%$ ($10\times$ fewer) & \texttt{HF-CICIDS} / \texttt{ORACLE} & 89.68 / 48.38 & 93.23 / 45.57 & 93.76 / 57.78 & \textbf{96.05} / \textbf{61.52} & $+6.37\,$pp (\texttt{CICIDS}) \& $+13.14\,$pp (\texttt{RF}) over \texttt{ARF-3} \\
+\midrule
+\textbf{Channel Noise ($\sigma$)}
+ & $\sigma = 0.40$ (+5\% drop) & \texttt{HF-CICIDS} / \texttt{ORACLE} & 94.34 / 90.28 & \textbf{97.03} / 86.21 & 96.39 / \textbf{93.62} & --- & Power-law memory denoises RF ($92.61\% \to \mathbf{93.62\%}$) \\
+\midrule
+\multirow{4}{*}{\textbf{Stream Scalability}}
+ & \texttt{stride=100} ($28{,}279$) & \texttt{HF-CICIDS} (PyArrow) & 97.24\% (1.33\% FPR) & --- & \multicolumn{2}{c}{\textbf{98.51\%} (0.65\% FPR, $0.267\,$ms/s, $3.24\%$ upd)} & $3{,}745\,$flows/s, $1{,}424\,$MB RSS \\
+ & \texttt{stride=25} ($113{,}116$) & \texttt{HF-CICIDS} (PyArrow) & 97.40\% (1.33\% FPR) & --- & \multicolumn{2}{c}{\textbf{99.30\%} (0.29\% FPR, $0.222\,$ms/s, $1.81\%$ upd)} & $4{,}506\,$flows/s, $1{,}434\,$MB RSS \\
+ & \texttt{stride=10} ($282{,}788$) & \texttt{HF-CICIDS} (PyArrow) & 98.13\% (0.96\% FPR) & --- & \multicolumn{2}{c}{\textbf{99.60\%} (0.17\% FPR, $0.189\,$ms/s, $1.03\%$ upd)} & $5{,}301\,$flows/s, $1{,}452\,$MB RSS \\
+ & \textbf{\texttt{stride=1} ($2{,}827{,}876$)} & \textbf{Full Unthinned Week} & 98.65\% (0.52\% FPR) & --- & \multicolumn{2}{c}{\textbf{99.84\%} (\textbf{0.068\% FPR}, \textbf{0.156\,ms/s}, \textbf{0.40\% upd})} & \textbf{$6{,}393\,$flows/s} (1 core), $<1.9\,$GB flat RSS \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
