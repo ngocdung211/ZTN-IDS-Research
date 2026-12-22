@@ -224,6 +224,8 @@ def _worker_task(task: Tuple[str, str, int]) -> Tuple[str, str, int, np.ndarray]
         y_pred = run_river_arf(ds, seed=seed)
     elif model_key == "Online MLP":
         y_pred = run_fast_single_step_neural(ds, variant="mlp", online_update=True, seed=seed)
+    elif model_key == "Online LSTM":
+        y_pred = run_fast_single_step_neural(ds, variant="lstm", online_update=True, seed=seed)
     elif model_key == "Adaptive-ExpNet":
         y_pred = run_fast_single_step_neural(ds, variant="adaptive_exp", online_update=True, seed=seed)
     elif model_key == "Adaptive-FNN":
@@ -270,15 +272,15 @@ def main() -> None:
 
     all_tasks: List[Tuple[str, str, int]] = []
     for ds_name in ["hf_cicids2017_temporal", "oracle_rf_100_0.01"]:
-        for v in ["warm_mlp", "warm_gru", "warm_adaptive_exp", "warm_adaptive_fnn"]:
+        for v in ["warm_mlp", "warm_gru", "warm_lstm", "warm_adaptive_exp", "warm_adaptive_fnn"]:
             for s in SEEDS:
                 all_tasks.append((ds_name, v, s))
 
-    for m in ["Static MLP", "ARF-3", "Online MLP", "Adaptive-FNN", "Fast-FNN + Focal"]:
+    for m in ["Static MLP", "ARF-3", "Online MLP", "Online LSTM", "Adaptive-FNN", "Fast-FNN + Focal"]:
         for s in SEEDS:
             all_tasks.append(("hf_cicids2017_temporal", m, s))
 
-    for m in ["Static MLP", "Online MLP", "ARF-3", "Adaptive-ExpNet", "Adaptive-FNN", "Fast-FNN + Focal"]:
+    for m in ["Static MLP", "Online MLP", "Online LSTM", "ARF-3", "Adaptive-ExpNet", "Adaptive-FNN", "Fast-FNN + Focal"]:
         for s in SEEDS:
             all_tasks.append(("oracle_rf_100_0.01", m, s))
 
@@ -302,21 +304,41 @@ def main() -> None:
     for k in results:
         results[k].sort(key=lambda x: x[0])
 
+    first_atk_hf = int(np.where(ds_hf.y_test == 1)[0][0]) + 25
+    eval_hf = np.linspace(max(300, first_atk_hf), len(ds_hf.y_test) - 1, 260, dtype=int)
+    first_atk_rf = int(np.where(ds_rf.y_test == 1)[0][0]) + 15
+    eval_rf = np.linspace(max(120, first_atk_rf), len(ds_rf.y_test) - 1, 240, dtype=int)
+
     rows = []
+    traj_rows = []
     for (ds_name, model_key), items in sorted(results.items()):
         if model_key.startswith("warm_"):
             mat = np.stack([a for _, a in items], axis=0)
+            seed_map = {s: a for s, a in items}
             for ep in range(mat.shape[1]):
+                mean_v = float(mat[:, ep].mean())
+                std_v = float(mat[:, ep].std(ddof=1))
                 rows.append({
                     "dataset": ds_name,
                     "curve_type": "warmstart_loss",
                     "model": model_key.replace("warm_", ""),
                     "step": ep,
-                    "mean": float(mat[:, ep].mean()),
-                    "std": float(mat[:, ep].std(ddof=1)),
+                    "mean": mean_v,
+                    "std": std_v,
+                })
+                traj_rows.append({
+                    "dataset": ds_name,
+                    "curve_type": "warmstart_loss",
+                    "model": model_key.replace("warm_", ""),
+                    "step": ep,
+                    **{f"seed_{s}": float(seed_map[s][ep]) for s in SEEDS},
+                    "mean": mean_v,
+                    "std": std_v,
                 })
         else:
-            y_true = ds_hf.y_test if "hf_cicids" in ds_name else ds_rf.y_test
+            is_hf = "hf_cicids" in ds_name
+            y_true = ds_hf.y_test if is_hf else ds_rf.y_test
+            eval_idx = eval_hf if is_hf else eval_rf
             end_idx = np.array([len(y_true) - 1])
             finals = [float(compute_cumulative_macro_f1(y_true, a, end_idx)[0]) for _, a in items]
             rows.append({
@@ -327,10 +349,26 @@ def main() -> None:
                 "mean": float(np.mean(finals)),
                 "std": float(np.std(finals, ddof=1)),
             })
+            seed_curves = {s: compute_cumulative_macro_f1(y_true, a, eval_idx) for s, a in items}
+            mat_c = np.stack([seed_curves[s] for s in SEEDS], axis=0)
+            for j, step_idx in enumerate(eval_idx):
+                traj_rows.append({
+                    "dataset": ds_name,
+                    "curve_type": "online_cumulative_macro_f1",
+                    "model": model_key,
+                    "step": int(step_idx),
+                    **{f"seed_{s}": float(seed_curves[s][j]) for s in SEEDS},
+                    "mean": float(mat_c[:, j].mean()),
+                    "std": float(mat_c[:, j].std(ddof=1)),
+                })
 
     out_csv = PROJECT_ROOT / "results" / "cp4_deep" / "learning_curves_summary.csv"
     pd.DataFrame(rows).to_csv(out_csv, index=False)
     print(f"Saved {out_csv}", flush=True)
+
+    out_traj_csv = PROJECT_ROOT / "results" / "cp4_deep" / "learning_curves_trajectories.csv"
+    pd.DataFrame(traj_rows).to_csv(out_traj_csv, index=False)
+    print(f"Saved {out_traj_csv}", flush=True)
 
     plt.rcParams.update({
         "font.family": "serif",
@@ -349,6 +387,7 @@ def main() -> None:
     warm_styles = [
         ("warm_mlp", "Online MLP", "#6c757d", ":"),
         ("warm_gru", "Online GRU", "#2ca02c", "--"),
+        ("warm_lstm", "Online LSTM", "#17becf", (0, (3, 1, 1, 1))),
         ("warm_adaptive_exp", "Adaptive-ExpNet (Twin)", "#ff7f0e", "-."),
         ("warm_adaptive_fnn", "Adaptive-FNN (Ours)", "#d62728", "-"),
     ]
@@ -361,7 +400,9 @@ def main() -> None:
 
     mat_rf_fnn = np.stack([a for _, a in results[("oracle_rf_100_0.01", "warm_adaptive_fnn")]], axis=0)
     mat_rf_mlp = np.stack([a for _, a in results[("oracle_rf_100_0.01", "warm_mlp")]], axis=0)
+    mat_rf_lstm = np.stack([a for _, a in results[("oracle_rf_100_0.01", "warm_lstm")]], axis=0)
     ax_a.plot(epochs_x, mat_rf_mlp.mean(0), label="Online MLP (ORACLE RF)", color="#495057", linestyle=":", marker="o", markersize=2.8, linewidth=1.2)
+    ax_a.plot(epochs_x, mat_rf_lstm.mean(0), label="Online LSTM (ORACLE RF)", color="#0b7285", linestyle="--", marker="^", markersize=2.8, linewidth=1.3)
     ax_a.plot(epochs_x, mat_rf_fnn.mean(0), label="Adaptive-FNN (ORACLE RF)", color="#8c1d40", linestyle="-", marker="s", markersize=2.8, linewidth=1.4)
     ax_a.set_title("(a) Warm-Start Loss Convergence", fontweight="bold")
     ax_a.set_xlabel("Warm-Start Epoch")
@@ -371,12 +412,11 @@ def main() -> None:
     ax_a.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.4)
 
     # Panel (b): HF-CICIDS2017 Online Prequential Learning Curve
-    first_atk_hf = int(np.where(ds_hf.y_test == 1)[0][0]) + 25
-    eval_hf = np.linspace(max(300, first_atk_hf), len(ds_hf.y_test) - 1, 260, dtype=int)
     hf_styles = [
         ("Static MLP", "Static MLP (Frozen)", "#7f7f7f", "--", 1.3),
         ("ARF-3", "ARF-3 (Tree, B=1)", "#1f77b4", "-.", 1.5),
         ("Online MLP", "Online MLP (B=1)", "#2ca02c", ":", 1.5),
+        ("Online LSTM", "Online LSTM (B=1)", "#17becf", "-.", 1.6),
         ("Fast-FNN + Focal", "Fast-FNN + Focal (0.46 ms)", "#9467bd", "--", 1.7),
         ("Adaptive-FNN", "Adaptive-FNN (B=1)", "#d62728", "-", 1.8),
     ]
@@ -399,11 +439,10 @@ def main() -> None:
     ax_b.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.5)
 
     # Panel (c): ORACLE RF Online Prequential Learning Curve
-    first_atk_rf = int(np.where(ds_rf.y_test == 1)[0][0]) + 15
-    eval_rf = np.linspace(max(120, first_atk_rf), len(ds_rf.y_test) - 1, 240, dtype=int)
     rf_styles = [
         ("Static MLP", "Static MLP (Frozen)", "#7f7f7f", "--", 1.3),
         ("Online MLP", "Online MLP (B=1)", "#2ca02c", ":", 1.5),
+        ("Online LSTM", "Online LSTM (B=1)", "#17becf", "-.", 1.6),
         ("ARF-3", "ARF-3 (Tree, B=1)", "#1f77b4", "-.", 1.5),
         ("Adaptive-ExpNet", "Adaptive-ExpNet (Twin)", "#ff7f0e", "--", 1.4),
         ("Fast-FNN + Focal", "Fast-FNN + Focal (0.59 ms)", "#9467bd", "-.", 1.7),
