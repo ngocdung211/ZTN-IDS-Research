@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-22T07:00:27.121344+00:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu_count_logical": 12,
+  "ram_total_gb": 15.5,
+  "torch_num_threads": 1,
+  "device_used": "cpu",
+  "python": "3.11.18",
+  "torch": "2.16.0+cpu",
+  "cuda_available": false,
+  "river": "0.27.0",
+  "pyarrow": "27.0.0",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.9.1"
+}
