@@ -8,6 +8,15 @@
 - **s5b_hf_cicids2017**: `Fast-FNN + Focal` Macro-F1 `98.61%` (`0.206 ms/obs`, upd `2.97/100`) vs `Fast-LSTM + Focal` `98.46%` (`0.220 ms/obs`, upd `3.29/100`).
 - **s5c_oracle_rf**: `Fast-FNN + Focal` Macro-F1 `92.43%` (`0.357 ms/obs`, upd `11.28/100`) vs `Fast-LSTM + Focal` `89.01%` (`0.395 ms/obs`, upd `13.60/100`).
 
+### Full-Week Stride-1 Scalability (single seed=42, reported separately)
+- `Online LSTM`: Macro-F1 `99.88%`, Recall `99.79%`, FPR `0.05%`, `1.901 ms/obs` (`525 obs/s`), RSS `1311 MB`, `<0.50ms=False`.
+- `Fast-LSTM + Focal`: Macro-F1 `99.86%`, Recall `99.76%`, FPR `0.06%`, `0.162 ms/obs` (`6,120 obs/s`), RSS `1312 MB`, `<0.50ms=True`.
+- `Fast-LSTM`: Macro-F1 `99.84%`, Recall `99.72%`, FPR `0.06%`, `0.158 ms/obs` (`6,252 obs/s`), RSS `1310 MB`, `<0.50ms=True`.
+- `Fast-FNN + Focal`: Macro-F1 `99.84%`, Recall `99.73%`, FPR `0.07%`, `0.155 ms/obs` (`6,392 obs/s`), RSS `1342 MB`, `<0.50ms=True`.
+- `Fast-FNN`: Macro-F1 `99.84%`, Recall `99.70%`, FPR `0.06%`, `0.155 ms/obs` (`6,400 obs/s`), RSS `1313 MB`, `<0.50ms=True`.
+- `Compact SH-CASH`: Macro-F1 `99.71%`, Recall `99.33%`, FPR `0.06%`, `0.119 ms/obs` (`8,308 obs/s`), RSS `1294 MB`, `<0.50ms=True`.
+- `ARF-3`: Macro-F1 `98.64%`, Recall `97.49%`, FPR `0.52%`, `0.057 ms/obs` (`16,969 obs/s`), RSS `1235 MB`, `<0.50ms=True`.
+
 ## Q2. Does candidate switching improve Macro-F1 beyond the best standalone? Does prediction pooling help more?
 
 - **Compact SH-CASH**: vs pool hindsight-best `-4.08 pp` (W/T/L=2/0/19), vs all-standalone best `-4.82 pp`, vs best `<0.50ms` standalone `+6.48 pp`, mean cost `0.432 ms/obs`.
