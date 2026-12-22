@@ -1,0 +1,64 @@
+{
+  "fast_lstm_mirror": {
+    "tol": 0.0001,
+    "all_passed": true,
+    "parity_ok": true,
+    "selective_rule_ok": true,
+    "selective_checks": {
+      "skip_confident_correct_no_drift": true,
+      "trigger_on_error": true,
+      "trigger_on_low_conf_0.79": true,
+      "trigger_on_adwin_trace_0.31": true
+    },
+    "causality_ok": true,
+    "no_double_advance_ok": true,
+    "skip_state_max_diff": 7.450580596923828e-08,
+    "update_pre_flow_state_max_diff": 0.0,
+    "single_step_before_updates": {
+      "n_steps": 1,
+      "max_abs_diff_logits": 2.384185791015625e-07,
+      "max_abs_diff_probs": 5.960464477539063e-08,
+      "max_abs_diff_h": 5.960464477539063e-08,
+      "max_abs_diff_c": 8.940696716308594e-08,
+      "pred_agreement_pct": 100.0
+    },
+    "seq50_before_updates": {
+      "n_steps": 50,
+      "max_abs_diff_logits": 3.5762786865234375e-07,
+      "max_abs_diff_probs": 1.1920928955078125e-07,
+      "max_abs_diff_h": 1.043081283569336e-07,
+      "max_abs_diff_c": 1.7881393432617188e-07,
+      "pred_agreement_pct": 100.0
+    },
+    "seq50_after_20_adam_steps": {
+      "n_steps": 50,
+      "max_abs_diff_logits": 4.76837158203125e-07,
+      "max_abs_diff_probs": 1.1920928955078125e-07,
+      "max_abs_diff_h": 1.1920928955078125e-07,
+      "max_abs_diff_c": 2.086162567138672e-07,
+      "pred_agreement_pct": 100.0
+    }
+  },
+  "candidate_reproduction": {
+    "all_passed": true,
+    "checks": {
+      "ARF-3": {
+        "agreement_pct": 100.0,
+        "ok": true
+      },
+      "Fast-LSTM + Focal": {
+        "agreement_pct": 100.0,
+        "ok": true
+      },
+      "Fast-FNN + Focal": {
+        "agreement_pct": 100.0,
+        "ok": true
+      },
+      "Fast-LSTM_vs_Selective-LSTM_CE": {
+        "agreement_pct": 100.0,
+        "ok": true
+      }
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-12-22T15:28:24.486845+00:00",
+  "smoke": false,
+  "exact_command": "analyze_matched_experiments.py",
+  "total_wall_s": 0.0,
+  "git_commit": "9b01446591c7854a8540a46ea7970949bb3eb806",
+  "git_status_short": "?? results/lstm_supplement/run.log\n?? results/lstm_supplement/run.pid\n?? results/matched_fast_lstm_shcash/\n?? src/analyze_matched_experiments.py\n?? src/fast_lstm_mirror.py\n?? src/matched_candidates.py\n?? src/run_matched_experiments.py",
+  "git_diff_stat": "",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu_count_logical": 12,
+  "torch_num_threads": 6,
+  "device_used": "cpu",
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.16.0+cpu",
+    "river": "0.27.0",
+    "pyarrow": "27.0.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1"
+  },
+  "binary_macro_f1_convention": "For c in {0, 1}: F1_c = 2*TP_c/(2*TP_c+FP_c+FN_c) if denom > 0 else 0.0; Macro-F1 = 0.5 * (F1_0 + F1_1). Absent classes contribute 0.0.",
+  "configs": {
+    "hidden_dim": 64,
+    "optimizer": "Adam(lr=1e-3)",
+    "grad_clip": 1.0,
+    "selective_rule": "pred != y_true OR max_prob < 0.80 OR adwin_trace > 0.30",
+    "focal_loss": "CausalBalancedFocalLoss(gamma=1.5, beta=0.995, weights clipped [0.5, 4.0], prior from past labels only)",
+    "fnn_controller": "heuristic, horizon=8, dt=0.5, regime_bank=False, extra_fe=none",
+    "expA_warm_epochs": 10,
+    "expB_warm_epochs": 8,
+    "expB_strides": [
+      100,
+      25,
+      10,
+      1
+    ],
+    "expB_seed": 42,
+    "expC_seeds": [
+      42,
+      43,
+      44
+    ],
+    "shcash": "rung_samples=150, reselect_rung_samples=100, eta=2, adwin_delta=0.002, drift_cooldown=250, recent_buf_size=200",
+    "weighted_voting": "compact pool, window=256 causal Macro-F1, equal weights until 32 labels or zero sum, threshold=0.5"
+  },
+  "output_dir": "results/matched_fast_lstm_shcash"
+}
